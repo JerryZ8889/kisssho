@@ -571,7 +571,7 @@ function applyI18n(lang) {
     '<div class="header-inner">' +
       '<a class="site-logo" href="index.html">' +
         '<img class="site-logo-mark" src="kissho-logo-mark.svg" alt="" aria-hidden="true" />' +
-        '<span class="site-logo-text"><span class="site-logo-zh">吉祥书院</span><span class="site-logo-en en">KISSHO Co., Ltd</span></span>' +
+        '<span class="site-logo-text"><span class="site-logo-zh">吉祥书院</span><span class="site-logo-en en">KISSHO K.K.</span></span>' +
       '</a>' +
       '<nav class="nav" id="mainNav">' +
         navLinks +
@@ -589,7 +589,7 @@ function applyI18n(lang) {
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <div class="footer-logo-text"><span style="letter-spacing:0.2em;">吉祥书院</span> <span class="en" style="font-weight:400;font-size:0.85rem;opacity:0.6;margin-left:1.1em;">KISSHO Co., Ltd</span></div>
+        <div class="footer-logo-text"><span style="letter-spacing:0.2em;">吉祥书院</span> <span class="en" style="font-weight:400;font-size:0.85rem;opacity:0.6;margin-left:1.1em;">KISSHO K.K.</span></div>
         <p class="footer-brand-desc" data-i18n="footer.brand_desc">面向东京华人家庭的国际学校咨询、升学辅导、选校工具和教育类IT产品。</p>
         <p class="footer-brand-desc" style="font-size:0.78rem;opacity:0.5;">TOSHIMA-KU, Tokyo 171-0031, Japan</p>
       </div>
@@ -614,7 +614,7 @@ function applyI18n(lang) {
       </div>
     </div>
     <div class="footer-bottom">
-      <span>&copy; 2026 KISSHO Co., Ltd &middot; All Rights Reserved</span>
+      <span>&copy; 2026 KISSHO K.K. &middot; All Rights Reserved</span>
     </div>
   </div>
 </footer>`;
