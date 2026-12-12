@@ -580,8 +580,9 @@ body.redesign .prod .feats li { font-size: 14.5px; color: var(--ink-soft); displ
 body.redesign .prod .feats li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold-soft); flex: none; position: relative; top: -2px; }
 body.redesign .prod .btn { margin-top: 26px; }
 body.redesign .prod .map-roadmap { margin-top: 18px; font-size: 14.5px; line-height: 1.8; color: var(--ink-soft); }
-body.redesign .prod .map-note { margin-top: 16px; font-size: 12px; line-height: 1.8; color: var(--ink-mute); max-width: 480px; }
-body.redesign .map-note a { color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
+body.redesign .prod.map-product { padding-bottom: 52px; }
+body.redesign .map-product h2 { margin-top: 0; }
+body.redesign .map-product .btn { margin-top: 20px; }
 body.redesign .prod .map-preview .frame { display: block; }
 body.redesign .prod .map-preview .frame img { height: auto; max-height: none; object-fit: contain; }
 body.redesign .prod .shot.catherine-preview .frame img {
@@ -619,6 +620,7 @@ body.redesign .why-sign .who { font-size: 12px; letter-spacing: .14em; color: va
   body.redesign .c-grid { grid-template-columns: 1fr; }
   body.redesign .svc-grid { grid-template-columns: 1fr; }
   body.redesign .prod { grid-template-columns: 1fr; gap: 34px; }
+  body.redesign .prod.map-product { gap: 24px; padding-bottom: 44px; }
   body.redesign .prod .shot { order: -1; }
   body.redesign .prod .shot .frame img, body.redesign .dev-box { height: 300px; }
 }
