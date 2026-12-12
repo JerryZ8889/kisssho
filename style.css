@@ -1802,3 +1802,8 @@ main > .page-hero + .section { padding-top: 58px; }
    万一 script.js 没跑起来，3 秒后照样显示（看到中文也比白屏好）。 */
 html[data-lang-pending] body { visibility: hidden; animation: kissho-lang-reveal 0s 3s forwards; }
 @keyframes kissho-lang-reveal { to { visibility: visible; } }
+
+/* 页脚的特商法链接：PayPay 审核要求官网页头或页脚能点到特商法页。放在版权行左边，右下角会被"留言"浮动按钮挡住 */
+.footer-bottom-left { display: flex; flex-wrap: wrap; align-items: center; column-gap: 24px; row-gap: 8px; }
+.footer-legal-link { color: rgba(255, 255, 255, 0.55); text-decoration: none; font-size: 0.8rem; }
+.footer-legal-link:hover { color: rgba(255, 255, 255, 0.85); text-decoration: underline; }

@@ -623,7 +623,8 @@ function applyI18n(lang) {
       </div>
     </div>
     <div class="footer-bottom">
-      <span>&copy; 2026 KISSHO K.K. &middot; All Rights Reserved</span>
+      <span class="footer-bottom-left"><span>&copy; 2026 KISSHO K.K. &middot; All Rights Reserved</span>
+      <a class="footer-legal-link" href="https://map.kissho.school/legal/tokushoho" data-i18n-zh="特定商取引法规定的表示" data-i18n-en="Specified Commercial Transactions Act disclosure" data-i18n-ja="特定商取引法に基づく表記">特定商取引法规定的表示</a></span>
     </div>
   </div>
 </footer>`;
