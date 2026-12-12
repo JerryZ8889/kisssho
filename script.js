@@ -396,7 +396,7 @@ var T = {
 
 // Expose translation lookup globally (used by schools.html inline script)
 window.kisshoT = function(key, params) {
-  var lang = localStorage.getItem('kissho-lang') || 'zh';
+  var lang = currentLang();
   var t = T[lang] || T.zh;
   var val = t[key] !== undefined ? t[key] : (T.zh[key] !== undefined ? T.zh[key] : key);
   if (params) Object.keys(params).forEach(function(k) { val = val.replace('{' + k + '}', params[k]); });
@@ -511,6 +511,14 @@ function syncNavToggleAccessibility(lang) {
   toggle.setAttribute('aria-label', expanded ? labels.close : labels.open);
 }
 
+// 当前语言：切换过就是 applyI18n 存下的那个，否则是 lang-boot.js 开页时定的
+function currentLang() {
+  var saved = null;
+  try { saved = localStorage.getItem('kissho-lang'); } catch (e) {}
+  if (saved === 'zh' || saved === 'en' || saved === 'ja') return saved;
+  return window.kisshoInitialLang || 'en';
+}
+
 function applyI18n(lang) {
   var t = T[lang] || T.zh;
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang === 'ja' ? 'ja' : 'en';
@@ -541,6 +549,7 @@ function applyI18n(lang) {
   syncNavToggleAccessibility(lang);
   syncHeadMetadata(lang);
   if (window.kisshoObserveReveals) window.kisshoObserveReveals(document);
+  document.documentElement.removeAttribute('data-lang-pending');
   if (typeof CustomEvent === 'function') {
     document.dispatchEvent(new CustomEvent('kissho:langchange', { detail: { lang: lang } }));
   }
@@ -712,7 +721,7 @@ function initContactMessageWidget() {
   var submit = widget.querySelector('.contact-message-submit');
 
   function activeLang() {
-    var lang = localStorage.getItem('kissho-lang') || 'zh';
+    var lang = currentLang();
     return CONTACT_MESSAGE_LABELS[lang] ? lang : 'zh';
   }
 
@@ -825,10 +834,8 @@ function initContactMessageWidget() {
 initContactMessageWidget();
 
 // ── Apply saved language ──
-(function() {
-  var saved = localStorage.getItem('kissho-lang') || 'zh';
-  applyI18n(saved);
-})();
+// lang-boot.js 已在 <head> 里按"选过的语言，否则浏览器语言"定好了
+applyI18n(currentLang());
 
 // ── Lang button click handlers ──
 document.addEventListener('click', function(e) {
@@ -848,12 +855,12 @@ document.addEventListener('click', function(e) {
 var navToggle = document.getElementById('navToggle');
 var mainNav = document.getElementById('mainNav');
 if (navToggle && mainNav) {
-  syncNavToggleAccessibility(localStorage.getItem('kissho-lang') || 'zh');
+  syncNavToggleAccessibility(currentLang());
   navToggle.addEventListener('click', function() {
     mainNav.classList.toggle('open');
     var expanded = mainNav.classList.contains('open');
     navToggle.setAttribute('aria-expanded', expanded);
-    syncNavToggleAccessibility(localStorage.getItem('kissho-lang') || 'zh');
+    syncNavToggleAccessibility(currentLang());
   });
   document.addEventListener('click', function(e) {
     if (mainNav.classList.contains('open') &&
@@ -861,7 +868,7 @@ if (navToggle && mainNav) {
         !navToggle.contains(e.target)) {
       mainNav.classList.remove('open');
       navToggle.setAttribute('aria-expanded', 'false');
-      syncNavToggleAccessibility(localStorage.getItem('kissho-lang') || 'zh');
+      syncNavToggleAccessibility(currentLang());
     }
   });
 }

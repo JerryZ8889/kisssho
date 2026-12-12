@@ -1797,3 +1797,8 @@ main > .page-hero + .section { padding-top: 58px; }
 .article-main .section                                    { padding: 30px 0; }
 .article-main .article-content > h2:first-child           { margin-top: 0; }
 .article-main .article-content > p:last-child             { margin-bottom: 0; }
+
+/* 语言不是中文时，lang-boot.js 先把页面藏起来，script.js 换好文字后去掉这个标记。
+   万一 script.js 没跑起来，3 秒后照样显示（看到中文也比白屏好）。 */
+html[data-lang-pending] body { visibility: hidden; animation: kissho-lang-reveal 0s 3s forwards; }
+@keyframes kissho-lang-reveal { to { visibility: visible; } }
