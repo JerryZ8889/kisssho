@@ -33,7 +33,7 @@ var T = {
     'footer.contact_wechat':'微信号：13732203788',
     'footer.contact_xhs':'小红书 · 吉祥书院：422507043',
     'footer.contact_phone':'080-7280-1958',
-    'footer.contact_email':'jerry@kissho.school',
+    'footer.contact_email':'service@kissho.school',
     'index.hero.kicker':'Tokyo International School Consulting',
     'index.hero.title':'陪伴您和孩子走进<em>最适合的国际学校</em>',
     'index.hero.desc':'从选校咨询到入学落地，从 MAP 备考到以 AI 为基础的教育系统 —— 我们自己的孩子也在东京的国际学校，深知这条路上的每一个选择有多重要。',
@@ -163,7 +163,7 @@ var T = {
     'footer.contact_wechat':'WeChat: 13732203788',
     'footer.contact_xhs':'Xiaohongshu · KISSHO: 422507043',
     'footer.contact_phone':'+81 80-7280-1958',
-    'footer.contact_email':'jerry@kissho.school',
+    'footer.contact_email':'service@kissho.school',
     'index.hero.kicker':'Tokyo International School Consulting',
     'index.hero.title':'Finding the <em>right international school</em> for your child',
     'index.hero.desc':'From school selection to enrollment, from MAP prep to an AI-based education system — our own children attend international schools in Tokyo, and we know firsthand how much every decision matters.',
@@ -294,7 +294,7 @@ var T = {
     'footer.contact_wechat':'WeChat：13732203788',
     'footer.contact_xhs':'小紅書 · 吉祥書院：422507043',
     'footer.contact_phone':'080-7280-1958',
-    'footer.contact_email':'jerry@kissho.school',
+    'footer.contact_email':'service@kissho.school',
     'index.hero.kicker':'Tokyo International School Consulting',
     'index.hero.title':'お子様に<em>最適な国際学校</em>を見つけます',
     'index.hero.desc':'学校選択から入学まで、MAP対策からAIを基盤とした教育システムまで — 私たち自身の子供も東京の国際学校に通っており、一つひとつの選択がいかに大切かを身をもって知っています。',
@@ -642,7 +642,7 @@ function applyI18n(lang) {
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9Z"/><path d="M9 10h.01M15 10h.01M9.5 15a5 5 0 0 0 5 0"/></svg><span data-i18n="footer.contact_wechat">微信号：13732203788</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20a8 8 0 0 1-8-8V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6a8 8 0 0 1-8 8Z"/><path d="M8 10h8M8 14h5"/></svg><span data-i18n="footer.contact_xhs">小红书：吉祥书院：422507043</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.81.36 1.6.68 2.34a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.74-1.25a2 2 0 0 1 2.11-.45c.74.32 1.53.55 2.34.68a2 2 0 0 1 1.72 2.03Z"/></svg><a class="footer-contact-link" href="tel:+818072801958" data-i18n="footer.contact_phone">080-7280-1958</a></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><a class="footer-contact-link" href="mailto:jerry@kissho.school" data-i18n="footer.contact_email">jerry@kissho.school</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><a class="footer-contact-link" href="mailto:service@kissho.school" data-i18n="footer.contact_email">service@kissho.school</a></li>
         </ul>
       </div>
     </div>
@@ -660,7 +660,7 @@ function applyI18n(lang) {
 
 // Site-wide floating message widget
 var CONTACT_MESSAGE_ENDPOINT = 'https://formspree.io/f/xvzldzel';
-var CONTACT_MESSAGE_EMAIL = 'jerry@kissho.school';
+var CONTACT_MESSAGE_EMAIL = 'service@kissho.school';
 var CONTACT_EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 var CONTACT_MESSAGE_LABELS = {
   zh: {
