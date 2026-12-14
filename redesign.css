@@ -366,6 +366,9 @@ body.redesign .page-hero p.lead { color: var(--footer-soft); font-size: 16.5px; 
 /* ── About: story (scoped to the section so it never hits <p class="story"> elsewhere) ── */
 body.redesign section.story { padding: 76px 0; }
 body.redesign section.story .inner { max-width: 760px; margin: 0 auto; }
+body.redesign .story .brand-intro { margin: 0 auto clamp(36px, 5vw, 56px); font-size: 17px; line-height: 1.85; text-align: center; text-wrap: balance; color: var(--ink-soft); }
+body.redesign .story-body .story-closing { font-weight: 600; color: var(--ink); }
+body.redesign .story-body a { color: var(--red); text-underline-offset: 4px; }
 body.redesign section.story .quote { font-family: var(--serif); font-size: 40px; font-weight: 600; line-height: 1.28; text-align: center; color: var(--ink); text-wrap: pretty; }
 body.redesign .story .quote .qm { display: block; font-family: var(--display); font-size: 84px; line-height: .5; color: var(--gold-soft); margin-bottom: 18px; }
 body.redesign .story-body { margin-top: 40px; }
@@ -392,6 +395,8 @@ body.redesign .member p.duty { padding-top: 14px; border-top: 1px solid var(--li
 
 /* ── About: company info ── */
 body.redesign .company { padding: 72px 0; }
+body.redesign .info-card .info-row .v,
+body.redesign .office-card .o-row .v { text-wrap: pretty; }
 body.redesign .info-card { max-width: 760px; margin: 40px auto 0; background: var(--white); border: 1px solid var(--line); border-top: 3px solid var(--red); border-radius: 4px; padding: 14px 40px; box-shadow: 0 26px 52px -36px rgba(43,36,32,.3); }
 body.redesign .info-card .info-row { display: grid; grid-template-columns: 120px 1fr; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
 body.redesign .info-card .info-row:last-child { border-bottom: none; }
@@ -562,7 +567,7 @@ body.redesign .ph-title h1 { margin-top: 0; }
 body.redesign .free-pill { font-size: 13px; font-weight: 500; letter-spacing: .1em; color: var(--footer); background: var(--gold-soft); border-radius: 999px; padding: 7px 18px; }
 body.redesign .prods { padding: 72px 0 0; }
 body.redesign .prod { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; padding: 0 0 72px; }
-body.redesign #catherine { scroll-margin-top: 100px; }
+body.redesign .prod[id] { scroll-margin-top: 100px; }
 body.redesign .prod + .prod { border-top: 1px solid var(--line); padding-top: 72px; }
 body.redesign .prod .shot { position: relative; }
 body.redesign .prod .shot .frame { background: var(--white); border: 1px solid var(--line); border-radius: 4px; padding: 14px; box-shadow: 0 28px 52px -34px rgba(43,36,32,.35); }
@@ -596,9 +601,7 @@ body.redesign .dev-box .t { font-size: 11px; letter-spacing: .3em; text-transfor
 body.redesign .dev-box .s { font-family: var(--serif); font-size: 19px; color: var(--ink-soft); }
 body.redesign .why { background: var(--cream-deep); padding: 76px 0; }
 body.redesign .why .inner { max-width: 760px; margin: 0 auto; text-align: center; }
-body.redesign .why .eyebrow { color: var(--gold); }
-body.redesign .why .eyebrow::before { background: var(--gold); }
-body.redesign .why h2 { font-size: 34px; margin-top: 14px; line-height: 1.45; }
+body.redesign .why h2 { font-size: 34px; margin-top: 0; line-height: 1.45; }
 body.redesign .why .qm { font-family: var(--display); font-size: 84px; line-height: .5; color: var(--gold-soft); margin: 34px 0 2px; }
 body.redesign .why-body { text-align: left; }
 body.redesign .why-body p { color: var(--ink-soft); font-size: 15.5px; line-height: 1.9; text-wrap: pretty; }
@@ -733,7 +736,8 @@ body.redesign .reveal { opacity: 1; transform: none; }
   body.redesign .opened h3 .badge { display: none; }
   body.redesign .page-hero { min-height: 300px; padding: 84px 0 34px; }
   body.redesign .page-hero h1 { font-size: 30px; }
-  body.redesign .story .quote { font-size: 29px; }
+  body.redesign section.story .quote { font-size: 29px; }
+  body.redesign .story .brand-intro { font-size: 15.5px; }
   body.redesign .info-card { padding: 10px 24px; }
   body.redesign .info-card .info-row { grid-template-columns: 1fr; gap: 4px; }
 }

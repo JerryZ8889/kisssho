@@ -1,5 +1,5 @@
 // ── Translations ──────────────────────────────────────────────────────────
-var LANGS = ['zh', 'en', 'ja'];
+var LANGS = ['ja', 'en', 'zh'];
 var SITE_ORIGIN = 'https://www.kissho.school';
 var DEFAULT_SHARE_IMAGE = '图片/mejiro.jpg';
 var NAV_TOGGLE_LABELS = {
@@ -31,9 +31,9 @@ var T = {
     'footer.nav_schools':'学校探索','footer.nav_articles':'深度文章',
     'footer.nav_tools':'教育软件','footer.nav_services':'咨询服务','footer.nav_about':'关于我们',
     'footer.contact_wechat':'微信号：13732203788',
-    'footer.contact_xhs':'小红书：Betty 小肉爪 422507043',
-    'footer.contact_phone':'（0081）07069875502',
-    'footer.contact_email':'betty@kissho.school',
+    'footer.contact_xhs':'小红书 · 吉祥书院：422507043',
+    'footer.contact_phone':'080-7280-1958',
+    'footer.contact_email':'jerry@kissho.school',
     'index.hero.kicker':'Tokyo International School Consulting',
     'index.hero.title':'陪伴您和孩子走进<em>最适合的国际学校</em>',
     'index.hero.desc':'从选校咨询到入学落地，从 MAP 备考到以 AI 为基础的教育系统 —— 我们自己的孩子也在东京的国际学校，深知这条路上的每一个选择有多重要。',
@@ -55,15 +55,19 @@ var T = {
     'index.about.kicker':'About Us','index.about.title':'关于吉祥书院',
     'index.about.quote':'"陪伴您和孩子，走进更适合的国际学校"',
     'index.about.desc1':'Betty & Jerry 创办了吉祥书院。我们的四个孩子曾就读于上海德威国际学校（Dulwich College Shanghai），现就读于东京清泉国际学校（Seisen International School）——从选校、备考到面试、入学，每一步都亲身走过。',
-    'index.about.desc2':'Betty 深耕教育行业超过十年，Jerry 用产品思维和数据能力搭建选校工具与知识库。我们热爱这个行业，全心对待每一个家庭，为您找到最适合孩子的学校。',
+    'index.about.desc2':'我们的团队深耕教育行业超过十年，用产品思维和数据能力搭建选校工具与知识库，帮助每个家庭找到适合孩子的学校。',
     'index.about.btn':'了解更多',
     'about.kicker':'About Us','about.title':'吉祥书院',
     'about.tagline':'陪伴每一个家庭，走进最适合的国际学校。',
     'about.quote':'我们是和您走在同一条路上的家长',
-    'about.story1':'2019 年，我们带着四个孩子从上海来到东京。孩子们从德威国际学校（Dulwich College Shanghai）转入清泉国际学校（Seisen International School），选校、备考、面试、入学——每一步都亲身走过，也切身体会过其中的迷茫与焦虑。',
-    'about.story2':'东京的国际学校信息分散，中文资料极少，华人家庭往往只能靠口口相传做判断。我们想把自己走过的路变成一张清晰的地图，让后来的家庭少走弯路。',
-    'about.story3':'Betty 深耕教育行业超过十年，亲自负责每一个家庭的咨询、访校与辅导；Jerry 用产品思维和数据能力搭建了覆盖全东京国际学校的课程知识库与选校工具——一个懂教育，一个懂技术，刚好互补。',
-    'about.story4':'我们全心对待每一个家庭，不推荐最贵或最有名的，只帮您找到最适合孩子的那一所。这条路，我们陪您一起走。',
+    'about.brand':'吉祥书院（KISSHO）是吉祥株式会社旗下的教育品牌，立足日本东京，专注于国际学校升学咨询、个性化学习辅导与教育软件研发。',
+    'about.story1':'2019 年，我们带着四个孩子从上海来到东京。孩子们从上海德威国际学校（Dulwich College Shanghai）转入清泉国际学校（Seisen International School）。从选校、备考、面试到正式入学，每一步我们都亲身走过，也切身体会过其中的迷茫与焦虑。',
+    'about.story2':'东京的国际学校各具特色，课程体系、教育理念与招生要求也不尽相同。然而，相关信息分散，中文资料有限，许多家庭往往只能依靠零散的信息和口口相传的经验做出重要的教育决策。',
+    'about.map':'我们希望把自己走过的路，变成一张清晰的地图，让后来的家庭少走一些弯路。',
+    'about.story3':'我们深耕教育行业超过十年，将国际教育实践经验与互联网产品研发能力相结合，建立了东京国际学校知识库与选校工具，为每一个家庭提供从择校规划、访校咨询到入学备考与学习辅导的个性化服务。',
+    'about.software':'在陪伴孩子成长的过程中，我们也深刻地感受到，每个孩子都有自己的学习节奏、兴趣与潜能。为此，我们自主研发了 <a href="tools.html#catherine">AI 私人老师</a>、<a href="tools.html#map">MAP 模拟测试与专项练习</a>等教育软件，希望借助技术的力量，让因材施教真正融入孩子的日常学习。',
+    'about.story4':'我们始终相信，最好的学校，是最适合孩子的那一所。',
+    'about.closing':'这条路，我们陪您一起走。',
     'about.team.kicker':'Team','about.team.title':'创始团队',
     'about.betty.bio':'英国杜伦大学（英国前五）研究生毕业，回国后在阿里巴巴负责在线教育业务的运营与增长策略，在教育领域深耕超过十年，深刻理解教育产品设计与用户需求。在过往工作经历中建立了与众多学校的招生团队长期稳定的沟通关系，对IB、A-Level、AP等主流课程体系及其入学评估标准有系统深入的研究。<br>目前是四个孩子的妈妈，前上海德威国际学校（Dulwich College Shanghai）、现清泉国际学校（Seisen International School）学生家长，孩子们均一次通过入学考核。<br>每一次咨询我们都会全力以赴，每一个家庭我们都会用心对待。<br>在吉祥负责客户咨询、访校陪同、笔试面试辅导与学校对接等核心服务交付。',
     'about.jerry.bio':'巴黎大学数学与计算机应用科班毕业，回国后深耕移动互联网十余年，经营的企业年营业额超过30亿人民币。<br>2019年回归家庭后选择定居东京，将多年积累的商业经验与对教育的思考相结合。用产品思维打磨每一个服务环节，用数据驱动和系统化能力搭建全东京国际学校的课程体系与知识要点库，为每一个家庭量身定制匹配的方案。<br>在吉祥负责课程体系研发、IT产品设计与企业经营管理。',
@@ -87,18 +91,18 @@ var T = {
     'contact.desc':'选择你方便的方式，和我们聊聊孩子的国际学校想法。',
     'contact.wechat.name':'微信','contact.wechat.number':'微信号：13732203788',
     'contact.wechat.hint':'请告诉我孩子年级，期待入学的时间',
-    'contact.xhs.name':'小红书','contact.xhs.number':'Betty 小肉爪：422507043',
+    'contact.xhs.name':'小红书','contact.xhs.number':'吉祥书院：422507043',
     'contact.xhs.hint':'关注我们获取东京国际学校的最新资讯和深度内容',
     'contact.phone.name':'电话','contact.phone.hint':'欢迎来电，我们一起找到最合适的东京国际学校',
     'contact.email.name':'邮件','contact.email.hint':'除深夜，都会很快回复',
     'contact.office.kicker':'Office','contact.access.label':'Access',
-    'contact.address.value':'TOSHIMA-KU, Tokyo 171-0031, Japan',
+    'contact.address.value':'东京都丰岛区目白5丁目8番19号 吉祥ビル',
     'contact.access.value':'山手线（JR） 目白站（Mejiro），西武池袋线（SI） 椎名町站（Shiinamachi），大江户线（E） 落合南长崎站（Ochiai-Minaminagasaki） 皆可到达',
     'tools.kicker':'Software','tools.title':'教育软件<span style="letter-spacing:normal;">（限时免费中）</span>',
     'tools.desc':'我们为自己在东京国际学校就读的孩子开发的教育软件，现在也开放给更多家庭使用。',
     'tools.map.title':"MAP 模拟测试 + 专项练习",
     'tools.map.desc':"为帮助学生准备国际学校入学时的 MAP 测试，我们开发了这套面向 1–12 年级的模拟测试与专项练习软件，涵盖数学（Math）、语言运用（Language Usage）、阅读（Reading）和科学（Science）。系统结合自适应测评和知识点诊断，帮助学习者准确了解当前的学习水平，并通过有针对性的练习巩固薄弱知识点。",
-    'tools.map.f1':"四科均已上线。题库收录 7 万多道题，覆盖不同知识点和难度。",
+    'tools.map.f1':"四科题库收录 7 万多道题，覆盖不同知识点和难度。",
     'tools.map.f2':"自适应测评。系统在测试过程中根据学生的作答动态调整题目难度。1–2 年级提供英文读题支持。",
     'tools.map.f3':"专项练习。针对测评中发现的薄弱知识点推荐练习，配有英文讲解，支持错题复习。",
     'tools.map.f4':"诊断报告。支持英语、日语和中文，包含测评结果、逐题分析和专项练习建议。",
@@ -153,9 +157,9 @@ var T = {
     'footer.nav_schools':'Schools','footer.nav_articles':'Insights',
     'footer.nav_tools':'Software','footer.nav_services':'Consulting','footer.nav_about':'About',
     'footer.contact_wechat':'WeChat: 13732203788',
-    'footer.contact_xhs':'Xiaohongshu: Betty 小肉爪 422507043',
-    'footer.contact_phone':'(0081) 070-6987-5502',
-    'footer.contact_email':'betty@kissho.school',
+    'footer.contact_xhs':'Xiaohongshu · KISSHO: 422507043',
+    'footer.contact_phone':'+81 80-7280-1958',
+    'footer.contact_email':'jerry@kissho.school',
     'index.hero.kicker':'Tokyo International School Consulting',
     'index.hero.title':'Finding the <em>right international school</em> for your child',
     'index.hero.desc':'From school selection to enrollment, from MAP prep to an AI-based education system — our own children attend international schools in Tokyo, and we know firsthand how much every decision matters.',
@@ -177,15 +181,19 @@ var T = {
     'index.about.kicker':'About Us','index.about.title':'About KISSHO',
     'index.about.quote':'"Walking alongside you and your child, towards an international school that\'s a better fit."',
     'index.about.desc1':'Betty & Jerry founded KISSHO. Our four children attended Dulwich College Shanghai and now attend Seisen International School in Tokyo — we\'ve navigated every step ourselves, from school selection and exam prep to interviews and enrollment.',
-    'index.about.desc2':'Betty has over a decade in education. Jerry brings product thinking and data capabilities to our school matching tools and knowledge base. We care deeply about every family and help you find the right school for your child.',
+    'index.about.desc2':'Our team brings over a decade of experience in education. We use product design and data analysis to build tools and a knowledge base that help families find a school where their child can thrive.',
     'index.about.btn':'Learn More',
     'about.kicker':'About Us','about.title':'KISSHO',
     'about.tagline':'Guiding every family to the right international school.',
     'about.quote':'We are parents walking the same path as you',
-    'about.story1':'In 2019, we moved from Shanghai to Tokyo with our four children. They transferred from Dulwich College Shanghai to Seisen International School — we navigated every step: school selection, exam preparation, interviews, and enrollment. We lived through every moment of uncertainty and anxiety.',
-    'about.story2':'Information about international schools in Tokyo is scattered and rarely available in Chinese. Chinese-speaking families often rely only on word of mouth. We wanted to turn the path we\'d walked into a clear map — so that families who come after us can find their way more easily.',
-    'about.story3':'Betty has over ten years in education and personally handles every family\'s consultation, school visits, and coaching. Jerry applies product thinking and data capabilities to build a curriculum knowledge base and school matching tools covering all international schools in Tokyo. One understands education, the other understands technology — a perfect complement.',
-    'about.story4':'We give our full attention to every family. We don\'t recommend the most expensive or most famous school — we help you find the one that\'s right for your child. We\'ll walk this path together.',
+    'about.brand':'KISSHO is the education brand of 吉祥株式会社 (KISSHO K.K.). Based in Tokyo, we advise families on international school admissions, offer personalized tutoring and develop educational software.',
+    'about.story1':'In 2019, we moved from Shanghai to Tokyo with our four children. They transferred from Dulwich College Shanghai to Seisen International School. From choosing a school and preparing for tests to interviews and enrollment, we remember how uncertain each step could feel.',
+    'about.story2':'Tokyo’s international schools vary widely in curriculum, educational philosophy and admissions requirements. With information scattered across many sources and little available in Chinese, families often have to piece together important decisions from fragments of information and word of mouth.',
+    'about.map':'We wanted to turn the path we took into a clear map, so other families could find their way more easily.',
+    'about.story3':'Our team draws on more than a decade of experience in education and a background in software development. We built a knowledge base and school selection tools for Tokyo’s international schools. We work with each family on shortlisting schools, planning visits, preparing for admissions tests and supporting learning.',
+    'about.software':'Watching our children grow, we saw how differently they learn and what sparks each child’s curiosity. We developed <a href="tools.html#catherine">AI Personal Tutor</a> and <a href="tools.html#map">MAP Practice &amp; Growth</a> to make personalized learning part of everyday life.',
+    'about.story4':'We believe the best school is the one that fits your child.',
+    'about.closing':'We’ll be with you every step of the way.',
     'about.team.kicker':'Team','about.team.title':'Founders',
     'about.betty.bio':'Master\'s graduate from Durham University (top 5 in the UK). After returning to China, she led operations and growth strategy for online education at Alibaba. With over a decade of deep experience in education, she has a thorough understanding of educational product design and user needs. Through her work, she has built long-standing relationships with admissions teams at numerous schools, and has conducted in-depth research into IB, A-Level, AP, and other major curriculum systems and their admission criteria.<br>Currently a mother of four, and a parent at both Dulwich College Shanghai (formerly) and Seisen International School (currently) — all four children passed their entrance assessments on the first attempt.<br>We give our full effort to every consultation and our full heart to every family.<br>At KISSHO, Betty leads client consultations, school visit accompaniment, written test and interview coaching, and all core service delivery.',
     'about.jerry.bio':'Mathematics and Computer Science graduate from the University of Paris. After returning to China, he spent over a decade building businesses in mobile internet, with annual revenues exceeding 3 billion RMB.<br>In 2019, he returned to family life and settled in Tokyo, combining years of business experience with a deep focus on education. He applies product thinking to refine every aspect of the service, and uses data-driven, systematic capabilities to build a curriculum knowledge base covering all international schools in Tokyo — creating tailored solutions for every family.<br>At KISSHO, Jerry leads curriculum system development, IT product design, and business operations.',
@@ -210,18 +218,18 @@ var T = {
     'contact.desc':'Choose whichever channel works best for you, and let\'s talk about your child\'s international school journey.',
     'contact.wechat.name':'WeChat','contact.wechat.number':'WeChat ID: 13732203788',
     'contact.wechat.hint':'Please share your child\'s grade and expected enrollment year',
-    'contact.xhs.name':'Xiaohongshu','contact.xhs.number':'Betty 小肉爪: 422507043',
+    'contact.xhs.name':'Xiaohongshu','contact.xhs.number':'KISSHO: 422507043',
     'contact.xhs.hint':'Follow us for the latest news and in-depth content on Tokyo international schools',
     'contact.phone.name':'Phone','contact.phone.hint':'Call us — let\'s find the right Tokyo international school together',
     'contact.email.name':'Email','contact.email.hint':'We reply quickly, except late at night',
     'contact.office.kicker':'Office','contact.access.label':'Access',
-    'contact.address.value':'TOSHIMA-KU, Tokyo 171-0031, Japan',
+    'contact.address.value':'Kissho Bldg., 5-8-19 Mejiro, Toshima-ku, Tokyo, Japan',
     'contact.access.value':'JR Yamanote Line (Mejiro), Seibu Ikebukuro Line (Shiinamachi), Oedo Line (Ochiai-Minaminagasaki)',
     'tools.kicker':'Software','tools.title':'Software<span style="letter-spacing:normal;"> (Free for a Limited Time)</span>',
     'tools.desc':'Software we built for our own children at Tokyo international schools — now open to all families.',
     'tools.map.title':"MAP Practice & Growth",
     'tools.map.desc':"We developed MAP Practice & Growth to help students prepare for the MAP assessment used in international school admissions. It offers mock tests and targeted practice for Grades 1–12 in Mathematics, Language Usage, Reading, and Science. Adaptive assessment and skill diagnostics help learners get an accurate picture of their current level and use targeted practice to strengthen skills that need more work.",
-    'tools.map.f1':"All four subjects are available. The question bank includes more than 70,000 questions across a range of skills and difficulty levels.",
+    'tools.map.f1':"The four subjects include over 70,000 questions covering a range of skills and difficulty levels.",
     'tools.map.f2':"Adaptive assessment. The test adjusts question difficulty as students answer. English read-aloud support is available for Grades 1–2.",
     'tools.map.f3':"Targeted practice. The assessment identifies skills to work on and recommends practice for them, with explanations in English and opportunities to review mistakes.",
     'tools.map.f4':"Diagnostic reports. Available in English, Japanese, and Chinese, with assessment results, question-by-question analysis, and recommendations for targeted practice.",
@@ -276,9 +284,9 @@ var T = {
     'footer.nav_schools':'学校探索','footer.nav_articles':'記事',
     'footer.nav_tools':'教育ソフトウェア','footer.nav_services':'相談サービス','footer.nav_about':'私たちについて',
     'footer.contact_wechat':'WeChat：13732203788',
-    'footer.contact_xhs':'小紅書：Betty 小肉爪 422507043',
-    'footer.contact_phone':'（0081）07069875502',
-    'footer.contact_email':'betty@kissho.school',
+    'footer.contact_xhs':'小紅書 · 吉祥書院：422507043',
+    'footer.contact_phone':'080-7280-1958',
+    'footer.contact_email':'jerry@kissho.school',
     'index.hero.kicker':'Tokyo International School Consulting',
     'index.hero.title':'お子様に<em>最適な国際学校</em>を見つけます',
     'index.hero.desc':'学校選択から入学まで、MAP対策からAIを基盤とした教育システムまで — 私たち自身の子供も東京の国際学校に通っており、一つひとつの選択がいかに大切かを身をもって知っています。',
@@ -300,15 +308,19 @@ var T = {
     'index.about.kicker':'About Us','index.about.title':'KISSHOについて',
     'index.about.quote':'「保護者の皆さまとお子さまに寄り添い、より合うインターナショナルスクールへ。」',
     'index.about.desc1':'Betty & Jerry が吉祥書院を設立しました。私たちの4人の子供はかつてDulwich College Shanghaiに通い、現在は東京のSeisen International Schoolに在籍しています — 学校選択、受験準備、面接、入学まで、すべてを自ら経験しました。',
-    'index.about.desc2':'Bettyは教育業界10年以上のキャリアを持ち、Jerryはプロダクト思考とデータ能力で学校選択ツールと知識ベースを構築。すべてのご家族に真摯に向き合い、お子様に最適な学校をお探しします。',
+    'index.about.desc2':'私たちのチームは、10年以上にわたり教育に携わってきました。プロダクト設計とデータ分析の経験を生かして学校選びのツールやデータベースを整備し、お子さまに合った学校探しをお手伝いしています。',
     'index.about.btn':'詳しく見る',
     'about.kicker':'About Us','about.title':'吉祥書院',
     'about.tagline':'すべてのご家族に寄り添い、最適な国際学校へ。',
     'about.quote':'私たちは同じ道を歩む親です',
-    'about.story1':'2019年、私たちは4人の子供を連れて上海から東京へ移りました。Dulwich College ShanghaiからSeisen International Schoolへの転校 — 学校選択、受験準備、面接、入学まで、すべてを歩み、迷いや不安も肌で感じました。',
-    'about.story2':'東京の国際学校情報は分散しており、中国語の資料はごくわずかです。中国語系ご家族は口コミだけで判断せざるを得ないことが多い。私たちが歩んだ道を明確な地図に変え、後から来るご家族の遠回りを減らしたいと思っています。',
-    'about.story3':'Bettyは教育業界10年超のベテランで、すべてのご家族のコンサルティング・訪問・指導を直接担当。Jerryはプロダクト思考とデータ能力で、東京全域の国際学校カリキュラム知識ベースと学校選択ツールを構築しました。教育と技術、二人で補い合っています。',
-    'about.story4':'私たちはすべてのご家族を大切にし、最も高い学校や有名な学校ではなく、お子様に最も合った学校をご提案します。この道を、ともに歩みます。',
+    'about.brand':'吉祥書院（KISSHO）は、吉祥株式会社が運営する教育ブランドです。東京を拠点に、インターナショナルスクールへの進学相談、個別学習指導、教育ソフトウェアの開発に取り組んでいます。',
+    'about.story1':'2019年、私たちは4人の子どもと上海から東京に移り、子どもたちは上海のダリッジ・カレッジ（Dulwich College Shanghai）から清泉インターナショナルスクール（Seisen International School）に転校しました。学校選びから受験準備、面接、入学まで、一つひとつの段階で私たち自身も迷いや不安を感じてきました。',
+    'about.story2':'東京のインターナショナルスクールは、カリキュラムも教育方針も入学要件もさまざまです。情報は各所に散らばり、中国語で読める資料も限られています。多くのご家庭が、断片的な情報や口コミを頼りに大切な進路を決めています。',
+    'about.map':'自分たちが歩んだ道をわかりやすい地図にして、これから同じ道を歩むご家庭の遠回りを少しでも減らしたい。そう考えました。',
+    'about.story3':'私たちは10年以上にわたって教育に携わってきました。国際教育の現場で得た経験とソフトウェア開発の技術を生かし、東京のインターナショナルスクールのデータベースと学校選びのツールを作りました。志望校選びや学校見学のご相談から入試対策、日々の学習指導まで、ご家庭に合わせてお手伝いします。',
+    'about.software':'子どもたちの成長を見守る中で、学ぶペースも興味も、一人ひとり違うことを実感しました。そこで、日々の学習をそれぞれの子どもに合わせられるよう、<a href="tools.html#catherine">AI 家庭教師</a>や<a href="tools.html#map">MAP Practice &amp; Growth</a>などの教育ソフトウェアを自社で開発しました。',
+    'about.story4':'いちばん良い学校は、その子にいちばん合う学校だと私たちは信じています。',
+    'about.closing':'この道を、ご家族と一緒に歩んでいきます。',
     'about.team.kicker':'Team','about.team.title':'創業チーム',
     'about.betty.bio':'英国ダラム大学（英国トップ5）大学院卒業。帰国後、アリババにてオンライン教育事業の運営と成長戦略を担当。教育分野に10年以上携わり、教育プロダクトの設計とユーザーニーズへの深い理解を持つ。これまでの業務を通じて多くの学校の入試チームと長期的な信頼関係を築き、IB・A-Level・APなど主要カリキュラムとその入学評価基準について体系的・専門的な研究を行っている。<br>現在は4人の子供の母。かつてDulwich College Shanghai、現在はSeisen International Schoolの保護者として、全員が入学試験に一発合格。<br>すべてのご相談に全力で、すべてのご家族に真心を持って対応します。<br>KISSHOでは、クライアントへの相談対応、学校訪問同行、筆記・面接指導、学校連絡などコアサービスの提供を担当。',
     'about.jerry.bio':'パリ大学数学・コンピュータ応用専攻卒業。帰国後、モバイルインターネット業界で10年以上活躍し、年商30億人民元を超える企業を経営。<br>2019年に家族のもとへ戻り東京に定住。長年の事業経験と教育への思考を融合させ、プロダクト思考でサービスのあらゆる側面を磨き上げた。データドリブンかつ体系的な能力で東京全域の国際学校カリキュラム体系と知識要点データベースを構築し、各ご家族に最適なプランを提案。<br>KISSHOでは、カリキュラム体系の研究・開発、ITプロダクト設計、企業経営管理を担当。',
@@ -333,18 +345,18 @@ var T = {
     'contact.desc':'ご都合のよい方法で、お子様の国際学校についてお話しください。',
     'contact.wechat.name':'WeChat','contact.wechat.number':'WeChat ID：13732203788',
     'contact.wechat.hint':'お子様の学年と入学希望時期をお知らせください',
-    'contact.xhs.name':'小紅書','contact.xhs.number':'Betty 小肉爪：422507043',
+    'contact.xhs.name':'小紅書','contact.xhs.number':'吉祥書院：422507043',
     'contact.xhs.hint':'フォローして東京国際学校の最新情報と深い内容をチェック',
     'contact.phone.name':'電話','contact.phone.hint':'お気軽にお電話ください。最適な東京国際学校を一緒に見つけましょう',
     'contact.email.name':'メール','contact.email.hint':'深夜以外はすぐにご返信します',
     'contact.office.kicker':'Office','contact.access.label':'アクセス',
-    'contact.address.value':'TOSHIMA-KU, Tokyo 171-0031, Japan',
+    'contact.address.value':'東京都豊島区目白5丁目8番19号 吉祥ビル',
     'contact.access.value':'JR山手線（目白駅）、西武池袋線（椎名町駅）、大江戸線（落合南長崎駅）いずれも利用可',
     'tools.kicker':'Software','tools.title':'教育ソフトウェア<span style="letter-spacing:normal;">（期間限定無料）</span>',
     'tools.desc':'東京の国際学校に通う私たちの子供のために作った教育ソフトウェアを、より多くのご家族へ。',
     'tools.map.title':"MAP Practice & Growth",
     'tools.map.desc':"インターナショナルスクールの入学時に使われる MAP テストに向けて、1〜12年生向けの模擬テストと分野別練習を備えた MAP Practice & Growth を開発しました。算数・数学、言語運用（Language Usage）、読解、理科の4教科に対応しています。解答に応じて難易度が変わるテストと分野別の診断で、学習者が現在の学習到達度を正確に把握し、重点的な練習で苦手分野を補強できるようにします。",
-    'tools.map.f1':"全4教科を公開中です。さまざまな分野と難易度をカバーする7万問以上の問題を収録しています。",
+    'tools.map.f1':"4教科で合計7万問以上を収録し、幅広い分野と難易度に対応しています。",
     'tools.map.f2':"適応型テスト。テスト中の解答に応じて、問題の難易度を調整します。1〜2年生には英語での読み上げ機能があります。",
     'tools.map.f3':"分野別練習。テストで見つかった苦手分野に合わせて練習問題を提案します。英語の解説を読み、間違えた問題を復習できます。",
     'tools.map.f4':"診断レポート。テスト結果、問題ごとの分析、分野別練習の提案を、英語・日本語・中国語で確認できます。",
@@ -580,11 +592,11 @@ function applyI18n(lang) {
     '<div class="header-inner">' +
       '<a class="site-logo" href="index.html">' +
         '<img class="site-logo-mark" src="kissho-logo-mark.svg" alt="" aria-hidden="true" />' +
-        '<span class="site-logo-text"><span class="site-logo-zh">吉祥书院</span><span class="site-logo-en en">KISSHO K.K.</span></span>' +
+        '<span class="site-logo-text"><span class="site-logo-zh" data-i18n-zh="吉祥书院" data-i18n-en="吉祥书院" data-i18n-ja="吉祥書院">吉祥书院</span><span class="site-logo-en en">KISSHO</span></span>' +
       '</a>' +
       '<nav class="nav" id="mainNav">' +
         navLinks +
-        '<div class="lang-switch"><button class="lang-btn active">中文</button><button class="lang-btn">EN</button><button class="lang-btn">日本語</button></div>' +
+        '<div class="lang-switch"><button class="lang-btn">日本語</button><button class="lang-btn">EN</button><button class="lang-btn active">中文</button></div>' +
       '</nav>' +
       '<button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false"><span></span><span></span><span></span></button>' +
     '</div>';
@@ -598,9 +610,9 @@ function applyI18n(lang) {
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <div class="footer-logo-text"><span style="letter-spacing:0.2em;">吉祥书院</span> <span class="en" style="font-weight:400;font-size:0.85rem;opacity:0.6;margin-left:1.1em;">KISSHO K.K.</span></div>
+        <div class="footer-logo-text"><span style="letter-spacing:0.2em;" data-i18n-zh="吉祥书院" data-i18n-en="吉祥书院" data-i18n-ja="吉祥書院">吉祥书院</span> <span class="en" style="font-weight:400;font-size:0.85rem;opacity:0.6;margin-left:1.1em;">KISSHO</span></div>
         <p class="footer-brand-desc" data-i18n="footer.brand_desc">面向东京华人家庭的国际学校咨询、升学辅导、选校工具和教育类IT产品。</p>
-        <p class="footer-brand-desc" style="font-size:0.78rem;opacity:0.5;">TOSHIMA-KU, Tokyo 171-0031, Japan</p>
+        <p class="footer-brand-desc" style="font-size:0.78rem;opacity:0.5;" data-i18n="contact.address.value">东京都丰岛区目白5丁目8番19号 吉祥ビル</p>
       </div>
       <div>
         <div class="footer-heading en">Navigation</div>
@@ -616,15 +628,19 @@ function applyI18n(lang) {
         <div class="footer-heading en">Contact</div>
         <ul class="footer-contact-list">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9Z"/><path d="M9 10h.01M15 10h.01M9.5 15a5 5 0 0 0 5 0"/></svg><span data-i18n="footer.contact_wechat">微信号：13732203788</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20a8 8 0 0 1-8-8V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6a8 8 0 0 1-8 8Z"/><path d="M8 10h8M8 14h5"/></svg><span data-i18n="footer.contact_xhs">小红书：Betty 小肉爪 422507043</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.81.36 1.6.68 2.34a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.74-1.25a2 2 0 0 1 2.11-.45c.74.32 1.53.55 2.34.68a2 2 0 0 1 1.72 2.03Z"/></svg><a class="footer-contact-link" href="tel:+817069875502" data-i18n="footer.contact_phone">（0081）07069875502</a></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><a class="footer-contact-link" href="mailto:betty@kissho.school" data-i18n="footer.contact_email">betty@kissho.school</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20a8 8 0 0 1-8-8V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6a8 8 0 0 1-8 8Z"/><path d="M8 10h8M8 14h5"/></svg><span data-i18n="footer.contact_xhs">小红书：吉祥书院：422507043</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.81.36 1.6.68 2.34a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.74-1.25a2 2 0 0 1 2.11-.45c.74.32 1.53.55 2.34.68a2 2 0 0 1 1.72 2.03Z"/></svg><a class="footer-contact-link" href="tel:+818072801958" data-i18n="footer.contact_phone">080-7280-1958</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><a class="footer-contact-link" href="mailto:jerry@kissho.school" data-i18n="footer.contact_email">jerry@kissho.school</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span class="footer-bottom-left"><span>&copy; 2026 KISSHO K.K. &middot; All Rights Reserved</span>
-      <a class="footer-legal-link" href="https://map.kissho.school/legal/tokushoho" data-i18n-zh="特定商取引法规定的表示" data-i18n-en="Specified Commercial Transactions Act disclosure" data-i18n-ja="特定商取引法に基づく表記">特定商取引法规定的表示</a></span>
+      <span class="footer-bottom-left"><span>&copy; 2026 吉祥株式会社（KISSHO K.K.） &middot; All Rights Reserved</span>
+      <span class="footer-disclosures">
+        <span data-i18n-zh="特定商取引法披露" data-i18n-en="Commercial disclosures" data-i18n-ja="特定商取引法に基づく表記">特定商取引法披露</span>
+        <a class="footer-legal-link" href="https://tutor.kissho.school/legal/tokushoho" data-i18n-zh="AI 私人老师" data-i18n-en="AI Personal Tutor" data-i18n-ja="AI 家庭教師">AI 私人老师</a>
+        <a class="footer-legal-link" href="https://map.kissho.school/legal/tokushoho">MAP</a>
+      </span></span>
     </div>
   </div>
 </footer>`;

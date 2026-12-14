@@ -98,7 +98,7 @@
               '<p>Its next big question is long-term high-school delivery. If the DP pathway lands well and university outcomes become stronger, SIS will be even more competitive.</p>' +
               '<p>Our family ultimately chose Seisen, but SIS stayed in my mind as the school that almost became our school. That says a great deal.</p>' +
             '</div></div></section>',
-          cta: { kicker: 'Need Guidance?', title: 'Thinking About SIS or Other Tokyo Schools?', desc: 'We can help you compare fit, prepare school visits, and make sense of MAP, interviews, and admissions timing.', button: 'Talk With Us' }
+          cta: { kicker: 'Need Guidance?', title: 'Thinking About SIS or Other Tokyo Schools?', desc: 'We can help you compare fit, prepare school visits, and make sense of MAP, interviews, and admissions timing.', button: 'Contact Us' }
         })
       },
       ja: {
@@ -158,7 +158,7 @@
               '<p>今後の見どころは、高校部と DP がどう仕上がるかです。そこが強くなれば、さらに評価が上がる学校だと思います。</p>' +
               '<p>わが家は最終的に Seisen を選びましたが、SIS は最後まで強く印象に残った一校でした。</p>' +
             '</div></div></section>',
-          cta: { kicker: 'Need Guidance?', title: 'SIS を検討していますか？', desc: '学校訪問の見方、MAP や面接準備、ほかの候補校との比較まで一緒に整理できます。', button: '相談する' }
+          cta: { kicker: 'Need Guidance?', title: 'SIS を検討していますか？', desc: '学校訪問の見方、MAP や面接準備、ほかの候補校との比較まで一緒に整理できます。', button: 'お問い合わせ' }
         })
       }
     },

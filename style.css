@@ -1807,3 +1807,6 @@ html[data-lang-pending] body { visibility: hidden; animation: kissho-lang-reveal
 .footer-bottom-left { display: flex; flex-wrap: wrap; align-items: center; column-gap: 24px; row-gap: 8px; }
 .footer-legal-link { color: rgba(255, 255, 255, 0.55); text-decoration: none; font-size: 0.8rem; }
 .footer-legal-link:hover { color: rgba(255, 255, 255, 0.85); text-decoration: underline; }
+
+.footer-disclosures { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.footer-disclosures .footer-legal-link { color: rgba(255,255,255,.78); white-space: nowrap; }
