@@ -11,17 +11,17 @@
   >关于我们 | KISSHO 吉祥书院</title>
   <meta
     name="description"
-    content="吉祥书院（KISSHO）由 Betty 和 Jerry 创立，是吉祥株式会社旗下的教育品牌，在东京提供国际学校升学咨询，并开发了 Catherine 私人老师。Catherine 是一位陪伴孩子日常学习的 AI 私人教师。"
+    content="吉祥书院是吉祥株式会社旗下的教育品牌。了解我们一家从上海到东京的择校经历、创始人 ZHOU FEI（Jerry），以及国际学校升学咨询、个性化辅导和教育软件。"
     data-i18n-attr="content"
-    data-i18n-zh="吉祥书院（KISSHO）由 Betty 和 Jerry 创立，是吉祥株式会社旗下的教育品牌，在东京提供国际学校升学咨询，并开发了 Catherine 私人老师。Catherine 是一位陪伴孩子日常学习的 AI 私人教师。"
-    data-i18n-en="Founded by Betty and Jerry, KISSHO advises families on international schools in Tokyo and develops Catherine, an AI personal tutor that supports children in their everyday learning."
-    data-i18n-ja="Betty と Jerry が設立した KISSHO は、東京でインターナショナルスクール進学を支援し、日々の学習を支える Catherine AI 家庭教師を開発しています。"
+    data-i18n-zh="吉祥书院是吉祥株式会社旗下的教育品牌。了解我们一家从上海到东京的择校经历、创始人 ZHOU FEI（Jerry），以及国际学校升学咨询、个性化辅导和教育软件。"
+    data-i18n-en="Learn how one family’s move from Shanghai to Tokyo inspired KISSHO. Meet our founder, Jerry, and explore our school admissions support, tutoring, and educational software."
+    data-i18n-ja="吉祥株式会社が運営する吉祥書院の歩みと代表者をご紹介します。上海から東京への転校経験をもとに、インターナショナルスクールへの進学相談や個別指導、教育ソフトウェアの開発に取り組んでいます。"
   />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=kissho-20261214">
-  <link rel="stylesheet" href="redesign.css?v=kissho-20261214">
+  <link rel="stylesheet" href="redesign.css?v=brand-20261214b">
 </head>
 <body class="redesign">
 
@@ -46,7 +46,7 @@
         <div class="inner">
           <p class="brand-intro" data-i18n="about.brand">吉祥书院（KISSHO）是吉祥株式会社旗下的教育品牌，立足日本东京，专注于国际学校升学咨询、个性化学习辅导与教育软件研发。</p>
           <div class="quote">
-            <span data-i18n-zh="我们是和您走在同一条路上的家长" data-i18n-en="We are parents walking the same path as you" data-i18n-ja="私たちは同じ道を歩む親です" data-i18n-mode="html">我们是和您走在同一条路上的家长</span>
+            <span data-i18n="about.quote">我们是和您走在同一条路上的家长</span>
           </div>
           <div class="story-body">
             <p data-i18n="about.story1">2019 年，我们带着四个孩子从上海来到东京。孩子们从上海德威国际学校（Dulwich College Shanghai）转入清泉国际学校（Seisen International School）。从选校、备考、面试到正式入学，每一步我们都亲身走过，也切身体会过其中的迷茫与焦虑。</p>
@@ -62,34 +62,22 @@
       </div>
     </section>
 
-    <!-- Founding team -->
-    <section class="team">
+    <section class="founder" aria-labelledby="founder-heading">
       <div class="container">
         <div class="center-head">
-          <span class="eyebrow center" data-i18n="about.team.kicker">Team</span>
-          <h2 class="section-title" data-i18n="about.team.title">创始团队</h2>
+          <span class="eyebrow center" data-i18n="about.founder.kicker">Founder</span>
+          <h2 id="founder-heading" class="section-title" data-i18n="about.founder.title">创始人介绍</h2>
         </div>
-        <div class="team-grid">
-
-          <div class="member">
-            <div class="ph"><img loading="lazy" decoding="async" src="图片/Betty2.png" alt="Betty" /></div>
-            <div class="body">
-              <h3>Betty</h3>
-              <div class="role">Co-Founder &amp; COO</div>
-              <p data-i18n-html="about.betty.bio">英国杜伦大学（英国前五）研究生毕业，回国后在阿里巴巴负责在线教育业务的运营与增长策略，在教育领域深耕超过十年。</p>
-            </div>
+        <article class="founder-profile">
+          <img loading="lazy" decoding="async" width="1086" height="1448" src="图片/Jerry.png" alt="ZHOU FEI (Jerry)" />
+          <div class="founder-bio">
+            <h3 data-i18n-zh="ZHOU FEI（Jerry）" data-i18n-en="ZHOU FEI (Jerry)" data-i18n-ja="ZHOU FEI（Jerry）">ZHOU FEI（Jerry）</h3>
+            <div class="role" data-i18n-zh="创始人" data-i18n-en="Founder" data-i18n-ja="代表取締役">创始人</div>
+            <p data-i18n-html="about.founder.background">巴黎大学数学与计算机应用专业毕业。回国后，Jerry 在移动互联网行业深耕十余年，曾经营年营业额超过 30 亿元人民币的企业。</p>
+            <p data-i18n-html="about.founder.family">2019 年，Jerry 与家人定居东京。作为四个孩子的父亲，他亲历了从上海到东京的转学过程，也开始思考，怎样让家长更容易比较不同学校的课程、入学要求和学习环境。</p>
+            <p data-i18n-html="about.founder.work">在吉祥书院，Jerry 负责公司经营、课程研发与教育产品设计。他将学校信息整理成知识库，开发选校工具，并把孩子在日常学习中遇到的问题带入 AI 私人老师和 MAP 专项练习的设计。</p>
           </div>
-
-          <div class="member">
-            <div class="ph"><img loading="lazy" decoding="async" src="图片/Jerry.png" alt="Jerry" /></div>
-            <div class="body">
-              <h3>ZHOU FEI（Jerry）</h3>
-              <div class="role" data-i18n-zh="创始人" data-i18n-en="Founder" data-i18n-ja="代表取締役">创始人</div>
-              <p data-i18n-html="about.jerry.bio">巴黎大学数学与计算机应用科班毕业，回国后深耕移动互联网十余年，经营的企业年营业额超过30亿人民币。</p>
-            </div>
-          </div>
-
-        </div>
+        </article>
       </div>
     </section>
 
@@ -125,6 +113,6 @@
 
   <footer class="site-footer"></footer>
 
-  <script src="script.js?v=kissho-20261214"></script>
+  <script src="script.js?v=brand-20261214b"></script>
 </body>
 </html>

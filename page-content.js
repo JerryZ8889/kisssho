@@ -48,7 +48,7 @@
           kicker: 'School Visit · No.10',
           title: 'Shinagawa International School: <br>An In-Depth Visit',
           subtitle: 'Compact in scale, but thoughtfully built. Among the 15 Tokyo schools I visited, this was one of the most memorable.',
-          metaItems: ['Betty · KISSHO', 'Visited January 2023', 'School Visit · Admissions Journey'],
+          metaItems: ['Published by KISSHO', 'By Betty', 'Visited January 2023', 'School Visit · Admissions Journey'],
           cover: { src: '品川/日本国际学校系列10-品川国际（中）_4_贝蒂星妈_来自小红书网页版.jpg', alt: 'Entrance to Shinagawa International School', style: 'object-position:center 78%;' },
           body: '' +
             '<section class="section"><div class="container container--narrow"><div class="article-content">' +
@@ -109,7 +109,7 @@
           kicker: '学校訪問 · 第10回',
           title: '品川インターナショナルスクール: <br>訪問レポート',
           subtitle: '規模は大きくなくても、設計がとても実務的。東京で見た学校の中でも印象に残る一校でした。',
-          metaItems: ['Betty · KISSHO', '2023年1月訪問', '学校訪問 · 出願プロセス'],
+          metaItems: ['吉祥書院', '執筆：Betty', '2023年1月訪問', '学校訪問 · 出願プロセス'],
           cover: { src: '品川/日本国际学校系列10-品川国际（中）_4_贝蒂星妈_来自小红书网页版.jpg', alt: '品川インターナショナルスクールの入口', style: 'object-position:center 78%;' },
           body: '' +
             '<section class="section"><div class="container container--narrow"><div class="article-content">' +
@@ -171,7 +171,7 @@
           kicker: 'Methodology',
           title: 'How to Choose a Tokyo International School',
           subtitle: 'A framework built from our own family’s path and years of accompanying other families through the same decisions.',
-          metaItems: ['Betty & Jerry · KISSHO', 'Admissions Methodology', 'March 2026'],
+          metaItems: ['Published by KISSHO', 'By Betty &amp; Jerry', 'Admissions Methodology', 'March 2026'],
           cover: { src: '图片/选校 走进校园.jpg', alt: 'Walking into a school campus' },
           body: '' +
             '<section class="section"><div class="container container--narrow"><div class="article-content">' +
@@ -225,7 +225,7 @@
           kicker: '選校方法論',
           title: '東京のインターナショナルスクール: <br>どう選ぶか',
           subtitle: 'わが家の経験と、多くのご家庭を伴走してきた実務の中から整理した判断フレームです。',
-          metaItems: ['Betty & Jerry · KISSHO', '選校方法論', '2026年3月'],
+          metaItems: ['吉祥書院', '執筆：Betty &amp; Jerry', '選校方法論', '2026年3月'],
           cover: { src: '图片/选校 走进校园.jpg', alt: '学校キャンパスを歩く' },
           body: '' +
             '<section class="section"><div class="container container--narrow"><div class="article-content">' +
@@ -280,7 +280,7 @@
           kicker: 'Curriculum',
           title: 'IB, A-Level, AP: <br>A Practical Guide for Tokyo Families',
           subtitle: 'Choosing a school starts with choosing a curriculum. The curriculum determines how a child studies, how they are assessed, and which university routes stay open.',
-          metaItems: ['Betty & Jerry · KISSHO', 'Curriculum Guide', 'March 2026'],
+          metaItems: ['Published by KISSHO', 'By Betty &amp; Jerry', 'Curriculum Guide', 'March 2026'],
           cover: { src: '图片/3 封面.jpg', alt: 'IB, A-Level, and AP', style: 'object-position:center 65%;' },
           body: '' +
             '<section class="section"><div class="container container--narrow"><div class="article-content">' +
@@ -329,7 +329,7 @@
           kicker: 'カリキュラム解説',
           title: 'IB・A-Level・AP: <br>東京の家庭向け実務ガイド',
           subtitle: '学校選びの前に、まずカリキュラムを理解する。学び方、評価、進学導線はここで大きく変わります。',
-          metaItems: ['Betty & Jerry · KISSHO', 'カリキュラム解説', '2026年3月'],
+          metaItems: ['吉祥書院', '執筆：Betty &amp; Jerry', 'カリキュラム解説', '2026年3月'],
           cover: { src: '图片/3 封面.jpg', alt: 'IB・A-Level・AP', style: 'object-position:center 65%;' },
           body: '' +
             '<section class="section"><div class="container container--narrow"><div class="article-content">' +
@@ -373,7 +373,7 @@
           kicker: 'MAP Prep',
           title: 'MAP Test Prep Guide',
           subtitle: 'MAP is not a test you can cram for overnight, but it is absolutely a test you can prepare for in the right way.',
-          metaItems: ['Betty & Jerry · KISSHO', 'MAP Prep', 'March 2026'],
+          metaItems: ['Published by KISSHO', 'By Betty &amp; Jerry', 'MAP Prep', 'March 2026'],
           cover: { src: '图片/4 封面.png', alt: 'MAP Growth test guide', style: 'object-position:center 25%;' },
           body: '' +
             '<section class="section"><div class="container container--narrow"><div class="article-content">' +
@@ -423,7 +423,7 @@
           kicker: 'MAP対策',
           title: 'MAP テスト対策ガイド',
           subtitle: '短期の詰め込みは効きませんが、正しい方向で準備すれば確実に差が出る試験です。',
-          metaItems: ['Betty & Jerry · KISSHO', 'MAP対策', '2026年3月'],
+          metaItems: ['吉祥書院', '執筆：Betty &amp; Jerry', 'MAP対策', '2026年3月'],
           cover: { src: '图片/4 封面.png', alt: 'MAP Growth ガイド', style: 'object-position:center 25%;' },
           body: '' +
             '<section class="section"><div class="container container--narrow"><div class="article-content">' +
