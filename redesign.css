@@ -99,10 +99,11 @@ body.redesign .site-header {
   transition: background .3s ease, box-shadow .3s ease;
 }
 body.redesign .header-inner { max-width: var(--max-w); padding: 0 40px; height: 84px; justify-content: space-between; }
-body.redesign .site-logo { gap: 13px; }
-body.redesign .site-logo-mark { width: 56px; height: 56px; }
-body.redesign .site-logo-zh { font-family: var(--serif); font-weight: 700; font-size: 22px; letter-spacing: 0.4em; color: var(--red); }
-body.redesign .site-logo-en { font-family: var(--display); font-size: 11px; letter-spacing: .2em; color: var(--ink-mute); }
+body.redesign .site-logo { gap: 12px; }
+body.redesign .site-logo-mark { width: 53px; height: 53px; }
+body.redesign .site-logo-text { text-align: center; gap: 6px; }
+body.redesign .site-logo-zh { font: 700 22px/1.1 "Noto Serif SC", "Songti SC", serif; letter-spacing: .42em; margin-right: -.42em; color: var(--red); }
+body.redesign .site-logo-en { font: 600 11.8px/1.05 Georgia, serif; letter-spacing: .58em; margin-right: -.58em; color: #785834; }
 
 body.redesign .site-header .nav { flex: 0 0 auto; margin-left: auto; margin-right: 25px; padding-right: 0; gap: 28px; }
 body.redesign .nav-link { font-size: 16px; color: var(--ink); border-bottom: none; padding: 6px 0; position: relative; }
@@ -119,12 +120,25 @@ body.redesign .lang-btn { font-family: var(--display); color: var(--ink-mute); }
 body.redesign .site-header .lang-btn { padding: 4px 6px; }
 body.redesign .lang-btn.active { color: var(--red); background: var(--red-tint); border-color: transparent; }
 
+/* Keep the full wordmark and all three language buttons on tablet screens. */
+@media (min-width: 901px) and (max-width: 1199px) {
+  body.redesign .header-inner { padding-inline: 20px; }
+  html[lang] body.redesign .site-header .nav { gap: clamp(10px, 6vw - 44px, 20px); margin-right: 0; }
+  html[lang] body.redesign .site-header .nav-link { font-size: clamp(13px, 1.4vw, 15px); }
+  body.redesign .site-header .lang-switch { margin-left: 0; padding-left: 6px; }
+  body.redesign .site-header .lang-btn { padding-inline: 4px; }
+}
+@media (max-width: 900px) {
+  body.redesign .site-header .nav.open { margin: 0; max-height: calc(100dvh - 84px); overflow-y: auto; }
+  body.redesign .site-header .nav.open .lang-switch { margin-left: 0; padding-left: 0; border-left: 0; }
+}
+
 /* Overlay state: transparent over a dark hero until scrolled */
 body.redesign.nav-overlay .site-header:not(.scrolled) {
   background: transparent; box-shadow: none; backdrop-filter: none;
 }
 body.redesign.nav-overlay .site-header:not(.scrolled) .site-logo-zh { color: #fff; }
-body.redesign.nav-overlay .site-header:not(.scrolled) .site-logo-en { color: rgba(255,255,255,.66); }
+body.redesign.nav-overlay .site-header:not(.scrolled) .site-logo-en { color: #e5c796; }
 body.redesign.nav-overlay .site-header:not(.scrolled) .nav-link { color: rgba(255,255,255,.92); }
 body.redesign.nav-overlay .site-header:not(.scrolled) .nav-link:hover { color: #fff; }
 body.redesign.nav-overlay .site-header:not(.scrolled) .nav-link.active { color: #fff; }
@@ -368,29 +382,28 @@ body.redesign section.story { padding: 76px 0; }
 body.redesign section.story .inner { max-width: 760px; margin: 0 auto; }
 body.redesign .story .brand-intro { margin: 0 auto clamp(36px, 5vw, 56px); font-size: 17px; line-height: 1.85; text-align: center; text-wrap: balance; color: var(--ink-soft); }
 body.redesign .story-body .story-closing { font-weight: 600; color: var(--ink); }
-body.redesign .story-body a { color: var(--red); text-underline-offset: 4px; }
+body.redesign .story-body a { color: var(--red); font-weight: 600; text-underline-offset: 4px; }
 body.redesign section.story .quote { font-family: var(--serif); font-size: 40px; font-weight: 600; line-height: 1.28; text-align: center; color: var(--ink); text-wrap: pretty; }
 body.redesign .story .quote .qm { display: block; font-family: var(--display); font-size: 84px; line-height: .5; color: var(--gold-soft); margin-bottom: 18px; }
 body.redesign .story-body { margin-top: 40px; }
 body.redesign .story-body p { color: var(--ink-soft); font-size: 15.5px; line-height: 1.9; text-wrap: pretty; }
 body.redesign .story-body p + p { margin-top: 20px; }
 body.redesign .story-body p b { color: var(--ink); font-weight: 500; }
-body.redesign .divider { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 56px; }
-body.redesign .divider::before, body.redesign .divider::after { content: ""; width: 90px; height: 1px; background: var(--gold-soft); }
-body.redesign .divider span { width: 8px; height: 8px; background: var(--gold-soft); transform: rotate(45deg); }
 
 /* ── About: founder ── */
 body.redesign .founder { background: var(--white); padding: clamp(44px, 6vw, 76px) 0; }
 body.redesign .founder-profile {
-  max-width: 984px; margin: 40px auto 0; display: grid; grid-template-columns: 35% minmax(0, 1fr);
-  align-items: center; background: var(--cream); border: 1px solid var(--line); border-radius: 4px; overflow: hidden;
+  max-width: 984px; margin: 40px auto 0;
+  background: var(--cream); border: 1px solid var(--line); border-radius: 4px; overflow: hidden;
 }
-body.redesign .founder-profile img { width: 100%; height: 100%; object-fit: cover; object-position: center 28%; min-height: 0; }
+body.redesign .founder-profile img { float: left; width: 35%; height: auto; margin: 0 clamp(26px, 3.3vw, 48px) 18px 0; object-fit: cover; object-position: center 28%; }
 body.redesign .founder-bio { padding: clamp(26px, 3.3vw, 48px); }
 body.redesign .founder-bio h3 { font: 600 clamp(24px, 2.3vw, 32px)/1.25 var(--display); }
 body.redesign .founder-bio .role { font-size: 14px; letter-spacing: .13em; color: var(--red); font-weight: 500; margin-top: 6px; }
 body.redesign .founder-bio p { color: var(--ink-soft); font-size: 15px; line-height: 1.82; margin-top: 15px; text-wrap: pretty; }
-body.redesign .founder-bio p:first-of-type { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 20px; }
+body.redesign .founder-bio p:first-of-type { display: flow-root; border-top: 1px solid var(--line); padding-top: 18px; margin-top: 20px; }
+body.redesign .founder-bio [data-i18n="about.founder.work"] { clear: left; }
+body.redesign .founder-bio p:last-child { font-weight: 600; color: var(--ink); }
 
 /* ── About: company info ── */
 body.redesign .company { padding: 72px 0; }
@@ -563,7 +576,6 @@ body.redesign .tstep p { color: var(--ink-soft); font-size: 14.5px; margin-top: 
    ============================================ */
 body.redesign .ph-title { display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap; margin-top: 18px; }
 body.redesign .ph-title h1 { margin-top: 0; }
-body.redesign .free-pill { font-size: 13px; font-weight: 500; letter-spacing: .1em; color: var(--footer); background: var(--gold-soft); border-radius: 999px; padding: 7px 18px; }
 body.redesign .prods { padding: 72px 0 0; }
 body.redesign .prod { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; padding: 0 0 72px; }
 body.redesign .prod[id] { scroll-margin-top: 100px; }
@@ -743,6 +755,6 @@ body.redesign .reveal { opacity: 1; transform: none; }
 
 @media (max-width: 860px) {
   body.redesign .founder-profile { display: block; max-width: 560px; margin-top: 26px; }
-  body.redesign .founder-profile img { display: block; height: clamp(280px, 88vw, 430px); }
+  body.redesign .founder-profile img { display: block; float: none; margin: 0; width: 100%; height: clamp(280px, 88vw, 430px); }
   body.redesign .founder-bio { padding: 24px clamp(20px, 5vw, 38px) 30px; }
 }
