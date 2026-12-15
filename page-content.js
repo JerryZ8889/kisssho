@@ -98,7 +98,7 @@
               '<p>Its next big question is long-term high-school delivery. If the DP pathway lands well and university outcomes become stronger, SIS will be even more competitive.</p>' +
               '<p>Our family ultimately chose Seisen, but SIS stayed in my mind as the school that almost became our school. That says a great deal.</p>' +
             '</div></div></section>',
-          cta: { kicker: 'Need Guidance?', title: 'Thinking About SIS or Other Tokyo Schools?', desc: 'We can help you compare fit, prepare school visits, and make sense of MAP, interviews, and admissions timing.', button: 'Contact Us' }
+          cta: { kicker: 'Need Guidance?', title: 'Thinking About SIS or Other Tokyo Schools?', desc: 'Our <a href="services.html" style="color:var(--red);">school visit and interview coaching services</a> can help you decide what to ask on a campus tour and prepare for the SIS admissions interview.', button: 'Contact Us' }
         })
       },
       ja: {
@@ -158,7 +158,7 @@
               '<p>今後の見どころは、高校部と DP がどう仕上がるかです。そこが強くなれば、さらに評価が上がる学校だと思います。</p>' +
               '<p>わが家は最終的に Seisen を選びましたが、SIS は最後まで強く印象に残った一校でした。</p>' +
             '</div></div></section>',
-          cta: { kicker: 'Need Guidance?', title: 'SIS を検討していますか？', desc: '学校訪問の見方、MAP や面接準備、ほかの候補校との比較まで一緒に整理できます。', button: 'お問い合わせ' }
+          cta: { kicker: 'Need Guidance?', title: 'SIS を検討していますか？', desc: '見学で何を質問すればよいか、SIS の面接にどう備えるか。<a href="services.html" style="color:var(--red);">学校見学の同行・面接対策</a>を通じて、一緒に準備を進めます。', button: 'お問い合わせ' }
         })
       }
     },
@@ -214,7 +214,7 @@
               '<p>Visit at least two schools, do not choose by reputation alone, confirm real seat availability, and take parent interviews seriously. Schools evaluate the family, not only the child.</p>' +
               '<div class="article-pullquote">“School choice becomes easier once you stop asking which school is the best, and start asking which environment will help this child grow.”</div>' +
             '</div></div></section>',
-          cta: { kicker: 'Need Guidance?', title: 'Need Help Narrowing the List?', desc: 'We can help you translate your child’s profile into a realistic shortlist, a visit strategy, and an admissions timeline.', button: 'Contact Us' }
+          cta: { kicker: 'Need Guidance?', title: 'Need Help Narrowing the List?', desc: 'Our <a href="services.html" style="color:var(--red);">admissions consulting services</a> can help you compare international schools in Tokyo, plan visits, and set an application timeline for your child.', button: 'Contact Us' }
         })
       },
       ja: {
@@ -267,7 +267,7 @@
               '<p>最低 2 校は訪問すること、評判だけで決めないこと、定員状況を必ず確認すること、そして保護者面接を軽視しないこと。この 4 点は本当に重要です。</p>' +
               '<div class="article-pullquote">「どの学校が一番かではなく、この子がどの環境で伸びるか。そこに問いを変えると選択はかなり明確になります。」</div>' +
             '</div></div></section>',
-          cta: { kicker: 'Need Guidance?', title: '候補校の絞り込みを手伝ってほしい方へ', desc: 'お子さまの現在地から、現実的な shortlist と訪問計画、出願順序まで一緒に整理します。', button: 'お問い合わせ' }
+          cta: { kicker: 'Need Guidance?', title: '候補校の絞り込みを手伝ってほしい方へ', desc: '東京のインターナショナルスクールの<a href="services.html" style="color:var(--red);">学校選び・出願相談</a>では、お子さまに合う候補校を一緒に比較し、見学や出願の日程を考えます。', button: 'お問い合わせ' }
         })
       }
     },
