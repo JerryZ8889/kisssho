@@ -499,7 +499,9 @@ function syncHeadMetadata(lang) {
 
   var title = titleEl ? titleEl.textContent.trim() : document.title;
   var description = descEl ? (descEl.getAttribute('content') || '') : '';
-  var canonicalUrl = absoluteSiteUrl(currentPagePath());
+  // 每页 HTML 里已写死正式网址，优先用它；没有时才按当前地址推算
+  var staticCanonical = document.head.querySelector('link[rel="canonical"]');
+  var canonicalUrl = (staticCanonical && staticCanonical.getAttribute('href')) || absoluteSiteUrl(currentPagePath());
   var locale = lang === 'zh' ? 'zh_CN' : lang === 'ja' ? 'ja_JP' : 'en_US';
   var ogType = pageFile.indexOf('article-') === 0 ? 'article' : 'website';
   var shareImage = detectShareImageUrl();
@@ -586,7 +588,7 @@ function applyI18n(lang) {
 
   var page = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
   var navItems = [
-    { href: 'index.html', key: 'nav.home', label: '首页', match: function(p) { return p === '' || p === 'index.html'; } },
+    { href: '/', key: 'nav.home', label: '首页', match: function(p) { return p === '' || p === 'index.html'; } },
     { href: 'schools.html', key: 'nav.schools', label: '学校探索', match: function(p) { return p === 'schools.html'; } },
     { href: 'articles.html', key: 'nav.articles', label: '深度文章', match: function(p) { return p === 'articles.html' || p.indexOf('article-') === 0; } },
     { href: 'tools.html', key: 'nav.tools', label: '学习工具', match: function(p) { return p === 'tools.html'; } },
@@ -602,7 +604,7 @@ function applyI18n(lang) {
 
   header.innerHTML =
     '<div class="header-inner">' +
-      '<a class="site-logo" href="index.html">' +
+      '<a class="site-logo" href="/">' +
         '<img class="site-logo-mark" src="kissho-logo-mark.svg" alt="" aria-hidden="true" />' +
         '<span class="site-logo-text"><span class="site-logo-zh" data-i18n-zh="吉祥书院" data-i18n-en="吉祥书院" data-i18n-ja="吉祥書院">吉祥书院</span><span class="site-logo-en en">KISSHO</span></span>' +
       '</a>' +
@@ -670,6 +672,7 @@ var CONTACT_MESSAGE_LABELS = {
     contactLabel: '联系方式',
     contactPlaceholder: '微信 / 电话 / 邮箱都可以',
     messagePlaceholder: '和我们说说您的困惑，我们一定很快联系您',
+    sourceLabel: '您是怎么找到我们的？（选填）',
     submit: '发送',
     close: '关闭留言窗口',
     contactRequired: '请留下一个方便回复的联系方式。',
@@ -686,6 +689,7 @@ var CONTACT_MESSAGE_LABELS = {
     contactLabel: 'Contact',
     contactPlaceholder: 'WhatsApp / phone / email all work',
     messagePlaceholder: 'Tell us what you\'re unsure about, and we will contact you soon',
+    sourceLabel: 'How did you find us? (optional)',
     submit: 'Send',
     close: 'Close message panel',
     contactRequired: 'Please leave a contact method.',
@@ -702,6 +706,7 @@ var CONTACT_MESSAGE_LABELS = {
     contactLabel: '連絡先',
     contactPlaceholder: 'LINE / 電話 / メール いずれでも大丈夫です',
     messagePlaceholder: 'お悩みをお聞かせください。折り返しご連絡いたします',
+    sourceLabel: 'どちらで当社をお知りになりましたか？（任意）',
     submit: '送信',
     close: '留言ウィンドウを閉じる',
     contactRequired: '返信できる連絡先をご記入ください。',
@@ -712,6 +717,42 @@ var CONTACT_MESSAGE_LABELS = {
     sendError: '送信できませんでした。時間をおいて再度お試しいただくか、直接メールでご連絡ください。'
   }
 };
+
+// "您是怎么找到我们的"选项。发给我们的邮件里一律写中文，方便看。
+var CONTACT_SOURCE_OPTIONS = [
+  { value: '', zh: '请选择', en: 'Please choose', ja: '選択してください' },
+  { value: 'search', zh: 'Google 等搜索引擎', en: 'Google or another search engine', ja: 'Google などの検索' },
+  { value: 'chatgpt', zh: 'ChatGPT', en: 'ChatGPT', ja: 'ChatGPT' },
+  { value: 'other-ai', zh: '其他 AI（Claude、Gemini、豆包等）', en: 'Another AI (Claude, Gemini, etc.)', ja: 'その他の AI（Claude、Gemini など）' },
+  { value: 'xiaohongshu', zh: '小红书', en: 'Xiaohongshu (RED)', ja: '小紅書（RED）' },
+  { value: 'referral', zh: '朋友或其他家长介绍', en: 'A friend or another parent', ja: '知人・保護者からの紹介' },
+  { value: 'other', zh: '其他', en: 'Other', ja: 'その他' }
+];
+
+// 记下访客第一次进站时从哪来（来源网站、utm_source、落地页），只存在访客自己的浏览器里，
+// 留言时一起发给我们，用来判断客户是不是从 ChatGPT 等渠道来的。只记第一次，以后再来不覆盖。
+var FIRST_VISIT_KEY = 'kissho-first-visit';
+function rememberFirstVisit() {
+  try {
+    if (localStorage.getItem(FIRST_VISIT_KEY)) return;
+    var ref = document.referrer || '';
+    try {
+      if (ref && new URL(ref).hostname === location.hostname) ref = '';
+    } catch (e) { ref = ''; }
+    var params = new URLSearchParams(location.search);
+    localStorage.setItem(FIRST_VISIT_KEY, JSON.stringify({
+      referrer: ref,
+      utm_source: params.get('utm_source') || '',
+      landing: location.pathname,
+      date: new Date().toLocaleDateString('sv-SE') // 访客本地日期，格式 2026-12-19
+    }));
+  } catch (e) {}
+}
+rememberFirstVisit();
+
+function firstVisitInfo() {
+  try { return JSON.parse(localStorage.getItem(FIRST_VISIT_KEY)) || {}; } catch (e) { return {}; }
+}
 
 function initContactMessageWidget() {
   if (document.querySelector('.contact-message-widget')) return;
@@ -733,6 +774,8 @@ function initContactMessageWidget() {
         '<input class="contact-message-input" id="contactMessageContact" name="contact" type="text" autocomplete="email" required />' +
         '<label class="contact-message-sr-only" for="contactMessageBody">Message</label>' +
         '<textarea class="contact-message-textarea" id="contactMessageBody" name="message" rows="5" required></textarea>' +
+        '<label class="contact-message-label contact-message-label--source" for="contactMessageSource"></label>' +
+        '<select class="contact-message-input contact-message-select" id="contactMessageSource" name="source"></select>' +
         '<button class="contact-message-submit" type="submit"></button>' +
         '<p class="contact-message-status" role="status" aria-live="polite"></p>' +
       '</form>' +
@@ -746,6 +789,7 @@ function initContactMessageWidget() {
   var form = widget.querySelector('.contact-message-form');
   var contactInput = widget.querySelector('#contactMessageContact');
   var messageInput = widget.querySelector('#contactMessageBody');
+  var sourceSelect = widget.querySelector('#contactMessageSource');
   var status = widget.querySelector('.contact-message-status');
   var submit = widget.querySelector('.contact-message-submit');
 
@@ -766,6 +810,13 @@ function initContactMessageWidget() {
     widget.querySelector('.contact-message-label').textContent = l.contactLabel;
     contactInput.placeholder = l.contactPlaceholder;
     messageInput.placeholder = l.messagePlaceholder;
+    widget.querySelector('.contact-message-label--source').textContent = l.sourceLabel;
+    var lang = activeLang();
+    var picked = sourceSelect.value;
+    sourceSelect.innerHTML = CONTACT_SOURCE_OPTIONS.map(function(o) {
+      return '<option value="' + o.value + '">' + o[lang] + '</option>';
+    }).join('');
+    sourceSelect.value = picked;
     submit.textContent = l.submit;
     closeBtn.setAttribute('aria-label', l.close);
   }
@@ -822,6 +873,13 @@ function initContactMessageWidget() {
       page: window.location.href,
       language: activeLang()
     };
+    var pickedSource = CONTACT_SOURCE_OPTIONS.filter(function(o) { return o.value && o.value === sourceSelect.value; })[0];
+    payload.how_found = pickedSource ? pickedSource.zh : '未选';
+    var visit = firstVisitInfo();
+    payload.first_visit_referrer = visit.referrer || '（直接打开或无记录）';
+    if (visit.utm_source) payload.first_visit_utm_source = visit.utm_source;
+    if (visit.landing) payload.first_visit_landing = visit.landing;
+    if (visit.date) payload.first_visit_date = visit.date;
     if (CONTACT_EMAIL_PATTERN.test(contact)) {
       payload.email = contact;
     } else {

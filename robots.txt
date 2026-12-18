@@ -1,0 +1,22 @@
+# KISSHO 吉祥书院 — https://www.kissho.school
+# 对所有搜索引擎和 AI 爬虫开放。为什么这样定见本地文档 design/SEO.md。
+
+User-agent: *
+Allow: /
+Disallow: /footer.html
+
+# 点名写出各家 AI 爬虫，表示明确欢迎（搜索用的和训练用的都放开）
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /footer.html
+
+Sitemap: https://www.kissho.school/sitemap.xml

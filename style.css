@@ -1810,3 +1810,12 @@ html[data-lang-pending] body { visibility: hidden; animation: kissho-lang-reveal
 
 .footer-disclosures { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
 .footer-disclosures .footer-legal-link { color: rgba(255,255,255,.78); white-space: nowrap; }
+
+/* 留言窗口"您是怎么找到我们的"（选填） */
+.contact-message-label--source {
+  font-weight: 500;
+  margin-top: 2px;
+}
+.contact-message-select {
+  cursor: pointer;
+}
