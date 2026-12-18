@@ -1,0 +1,19 @@
+{
+  "name": "kissho-website-build",
+  "private": true,
+  "type": "module",
+  "description": "生成三语静态网页的工具。说明见项目 README。",
+  "scripts": {
+    "build": "node build.mjs",
+    "verify": "node verify.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "jsdom": "^31.3.0"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.40.0"
+  }
+}

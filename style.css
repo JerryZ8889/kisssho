@@ -1798,10 +1798,29 @@ main > .page-hero + .section { padding-top: 58px; }
 .article-main .article-content > h2:first-child           { margin-top: 0; }
 .article-main .article-content > p:last-child             { margin-bottom: 0; }
 
-/* 语言不是中文时，lang-boot.js 先把页面藏起来，script.js 换好文字后去掉这个标记。
-   万一 script.js 没跑起来，3 秒后照样显示（看到中文也比白屏好）。 */
-html[data-lang-pending] body { visibility: hidden; animation: kissho-lang-reveal 0s 3s forwards; }
-@keyframes kissho-lang-reveal { to { visibility: visible; } }
+/* 语言按钮现在是指向另一种语言同一页的链接 */
+a.lang-btn { display: inline-block; text-decoration: none; }
+
+/* 语言提示条：访客浏览器语言和这一页不同时出现在左下角（右下角是"留言"按钮） */
+.lang-suggest {
+  position: fixed; left: 20px; bottom: 20px; z-index: 900;
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px;
+  max-width: min(460px, calc(100vw - 40px));
+  padding: 12px 14px 12px 18px;
+  background: var(--dark, #2c2620); color: #fff;
+  border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+  font-size: 0.88rem; line-height: 1.5;
+}
+.lang-suggest-link {
+  color: #e5c796; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap;
+}
+.lang-suggest-close {
+  margin-left: auto; width: 28px; height: 28px; border: 0; border-radius: 50%;
+  background: rgba(255,255,255,0.1); color: #fff; font-size: 18px; line-height: 1; cursor: pointer;
+}
+@media (max-width: 700px) {
+  .lang-suggest { left: 12px; right: 12px; bottom: 76px; max-width: none; }
+}
 
 /* 页脚的特商法链接：PayPay 审核要求官网页头或页脚能点到特商法页。放在版权行左边，右下角会被"留言"浮动按钮挡住 */
 .footer-bottom-left { display: flex; flex-wrap: wrap; align-items: center; column-gap: 24px; row-gap: 8px; }

@@ -1,6 +1,13 @@
 {
-  "trailingSlash": false,
+  "framework": null,
+  "installCommand": "cd build && npm ci --omit=dev",
+  "buildCommand": "node build/build.mjs",
+  "outputDirectory": "dist",
   "redirects": [
-    { "source": "/index.html", "destination": "/", "permanent": true }
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/:lang(en|ja)/index.html", "destination": "/:lang/", "permanent": true },
+    { "source": "/:lang(en|ja)", "destination": "/:lang/", "permanent": true },
+    { "source": "/:file([^/]+\\.html)/", "destination": "/:file", "permanent": true },
+    { "source": "/:lang(en|ja)/:file([^/]+\\.html)/", "destination": "/:lang/:file", "permanent": true }
   ]
 }

@@ -1,7 +1,21 @@
 // ── Translations ──────────────────────────────────────────────────────────
 var LANGS = ['ja', 'en', 'zh'];
+// 三种语言各有自己的网址：中文在根目录，英文在 /en/，日文在 /ja/（为什么见本地 design/SEO.md 第 6 条）
+var LANG_BASE = { zh: '/', en: '/en/', ja: '/ja/' };
+var LANG_ATTR = { zh: 'zh-CN', en: 'en', ja: 'ja' };
+// 这一页是哪种语言：由生成好的网页 <html lang> 决定，不再看浏览器语言
+var PAGE_LANG = (function () {
+  var attr = (document.documentElement.getAttribute('lang') || '').toLowerCase();
+  if (attr.indexOf('ja') === 0) return 'ja';
+  if (attr.indexOf('en') === 0) return 'en';
+  return 'zh';
+})();
+// 生成静态网页时（build/build.mjs）为 true：只出页面内容，不加留言窗口、语言提示这些只给真人访客用的东西
+var IS_BUILD = !!window.__KISSHO_BUILD__;
+// 访客亲手选过的语言（点了语言按钮或提示条）。lang-boot.js 据此把访客带到对应语言的同一页
+var LANG_CHOICE_KEY = 'kissho-lang-choice';
 var SITE_ORIGIN = 'https://www.kissho.school';
-var DEFAULT_SHARE_IMAGE = '图片/mejiro.jpg';
+var DEFAULT_SHARE_IMAGE = '/图片/mejiro.jpg';
 var NAV_TOGGLE_LABELS = {
   zh: { open: '打开菜单', close: '关闭菜单' },
   en: { open: 'Open menu', close: 'Close menu' },
@@ -433,8 +447,17 @@ function currentPageFile() {
 }
 
 function currentPagePath() {
-  var file = currentPageFile();
-  return file === 'index.html' ? '/' : '/' + file;
+  return pageUrlFor(PAGE_LANG);
+}
+
+// 同一页在某种语言下的网址，例如 pageUrlFor('ja') 在 /services.html 上得到 /ja/services.html
+function pageUrlFor(lang, file) {
+  file = file || currentPageFile();
+  return (LANG_BASE[lang] || '/') + (file === 'index.html' ? '' : file);
+}
+
+function rememberLangChoice(lang) {
+  try { localStorage.setItem(LANG_CHOICE_KEY, lang); } catch (e) {}
 }
 
 function absoluteSiteUrl(pathname) {
@@ -510,7 +533,7 @@ function syncHeadMetadata(lang) {
   ensureHeadElement('link[rel="icon"]', 'link', {
     rel: 'icon',
     type: 'image/svg+xml',
-    href: absoluteSiteUrl('吉祥株式会社 logo 浅色.svg')
+    href: '/' + encodeURI('吉祥株式会社 logo 浅色.svg')
   });
   ensureHeadElement('meta[property="og:title"]', 'meta', { property: 'og:title', content: title });
   ensureHeadElement('meta[property="og:description"]', 'meta', { property: 'og:description', content: description });
@@ -537,17 +560,14 @@ function syncNavToggleAccessibility(lang) {
   toggle.setAttribute('aria-label', expanded ? labels.close : labels.open);
 }
 
-// 当前语言：切换过就是 applyI18n 存下的那个，否则是 lang-boot.js 开页时定的
+// 当前语言就是这一页的语言
 function currentLang() {
-  var saved = null;
-  try { saved = localStorage.getItem('kissho-lang'); } catch (e) {}
-  if (saved === 'zh' || saved === 'en' || saved === 'ja') return saved;
-  return window.kisshoInitialLang || 'en';
+  return PAGE_LANG;
 }
 
 function applyI18n(lang) {
   var t = T[lang] || T.zh;
-  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang === 'ja' ? 'ja' : 'en';
+  document.documentElement.lang = LANG_ATTR[lang] || 'zh-CN';
   document.querySelectorAll('[data-i18n]').forEach(function(el) {
     var key = el.dataset.i18n;
     if (t[key] !== undefined) el.textContent = t[key];
@@ -570,12 +590,10 @@ function applyI18n(lang) {
       btn.classList.toggle('active', LANGS[i] === lang);
     });
   });
-  localStorage.setItem('kissho-lang', lang);
   if (window.kisshoApplyPageContent) window.kisshoApplyPageContent(lang);
   syncNavToggleAccessibility(lang);
   syncHeadMetadata(lang);
   if (window.kisshoObserveReveals) window.kisshoObserveReveals(document);
-  document.documentElement.removeAttribute('data-lang-pending');
   if (typeof CustomEvent === 'function') {
     document.dispatchEvent(new CustomEvent('kissho:langchange', { detail: { lang: lang } }));
   }
@@ -588,14 +606,21 @@ function applyI18n(lang) {
 
   var page = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
   var navItems = [
-    { href: '/', key: 'nav.home', label: '首页', match: function(p) { return p === '' || p === 'index.html'; } },
-    { href: 'schools.html', key: 'nav.schools', label: '学校探索', match: function(p) { return p === 'schools.html'; } },
-    { href: 'articles.html', key: 'nav.articles', label: '深度文章', match: function(p) { return p === 'articles.html' || p.indexOf('article-') === 0; } },
-    { href: 'tools.html', key: 'nav.tools', label: '学习工具', match: function(p) { return p === 'tools.html'; } },
-    { href: 'services.html', key: 'nav.services', label: '咨询服务', match: function(p) { return p === 'services.html'; } },
-    { href: 'about.html', key: 'nav.about', label: '关于我们', match: function(p) { return p === 'about.html'; } },
-    { href: 'contact.html', key: 'nav.contact', label: '联系我们', match: function(p) { return p === 'contact.html'; } }
+    { href: pageUrlFor(PAGE_LANG, 'index.html'), key: 'nav.home', label: '首页', match: function(p) { return p === '' || p === 'index.html'; } },
+    { href: pageUrlFor(PAGE_LANG, 'schools.html'), key: 'nav.schools', label: '学校探索', match: function(p) { return p === 'schools.html'; } },
+    { href: pageUrlFor(PAGE_LANG, 'articles.html'), key: 'nav.articles', label: '深度文章', match: function(p) { return p === 'articles.html' || p.indexOf('article-') === 0; } },
+    { href: pageUrlFor(PAGE_LANG, 'tools.html'), key: 'nav.tools', label: '学习工具', match: function(p) { return p === 'tools.html'; } },
+    { href: pageUrlFor(PAGE_LANG, 'services.html'), key: 'nav.services', label: '咨询服务', match: function(p) { return p === 'services.html'; } },
+    { href: pageUrlFor(PAGE_LANG, 'about.html'), key: 'nav.about', label: '关于我们', match: function(p) { return p === 'about.html'; } },
+    { href: pageUrlFor(PAGE_LANG, 'contact.html'), key: 'nav.contact', label: '联系我们', match: function(p) { return p === 'contact.html'; } }
   ];
+
+  // 语言按钮是指向另一种语言同一页的真链接（顺序：日本語、EN、中文，和 LANGS 一致）
+  var langLabels = { ja: '日本語', en: 'EN', zh: '中文' };
+  var langLinks = LANGS.map(function(lang) {
+    var active = lang === PAGE_LANG ? ' active' : '';
+    return '<a class="lang-btn' + active + '" href="' + pageUrlFor(lang) + '" hreflang="' + LANG_ATTR[lang] + '" lang="' + LANG_ATTR[lang] + '" data-lang="' + lang + '">' + langLabels[lang] + '</a>';
+  }).join('');
 
   var navLinks = navItems.map(function(item) {
     var active = item.match(page) ? ' active' : '';
@@ -604,13 +629,13 @@ function applyI18n(lang) {
 
   header.innerHTML =
     '<div class="header-inner">' +
-      '<a class="site-logo" href="/">' +
-        '<img class="site-logo-mark" src="kissho-logo-mark.svg" alt="" aria-hidden="true" />' +
+      '<a class="site-logo" href="' + pageUrlFor(PAGE_LANG, 'index.html') + '">' +
+        '<img class="site-logo-mark" src="/kissho-logo-mark.svg" alt="" aria-hidden="true" />' +
         '<span class="site-logo-text"><span class="site-logo-zh" data-i18n-zh="吉祥书院" data-i18n-en="吉祥书院" data-i18n-ja="吉祥書院">吉祥书院</span><span class="site-logo-en en">KISSHO</span></span>' +
       '</a>' +
       '<nav class="nav" id="mainNav">' +
         navLinks +
-        '<div class="lang-switch"><button class="lang-btn">日本語</button><button class="lang-btn">EN</button><button class="lang-btn active">中文</button></div>' +
+        '<div class="lang-switch">' + langLinks + '</div>' +
       '</nav>' +
       '<button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false"><span></span><span></span><span></span></button>' +
     '</div>';
@@ -748,7 +773,7 @@ function rememberFirstVisit() {
     }));
   } catch (e) {}
 }
-rememberFirstVisit();
+if (!IS_BUILD) rememberFirstVisit();
 
 function firstVisitInfo() {
   try { return JSON.parse(localStorage.getItem(FIRST_VISIT_KEY)) || {}; } catch (e) { return {}; }
@@ -918,25 +943,64 @@ function initContactMessageWidget() {
   updateLabels();
 }
 
-initContactMessageWidget();
+if (!IS_BUILD) initContactMessageWidget();
 
-// ── Apply saved language ──
-// lang-boot.js 已在 <head> 里按"选过的语言，否则浏览器语言"定好了
+// ── 套用这一页的语言（生成网页时已经套过一次，这里再套一次结果相同） ──
 applyI18n(currentLang());
 
-// ── Lang button click handlers ──
+// ── 语言按钮：记下访客的选择，然后照常跳到链接指向的那一页 ──
 document.addEventListener('click', function(e) {
-  var btn = e.target.closest('.lang-btn');
-  if (!btn) return;
-  var allBtns = Array.from(document.querySelectorAll('.lang-btn'));
-  var langBtns = allBtns.filter(function(b) { return b.closest('.lang-switch') !== null; });
-  // Find which position this button is among lang buttons in the same switch group
-  var switchEl = btn.closest('.lang-switch');
-  if (!switchEl) return;
-  var switchBtns = Array.from(switchEl.querySelectorAll('.lang-btn'));
-  var idx = switchBtns.indexOf(btn);
-  if (idx >= 0 && idx < LANGS.length) applyI18n(LANGS[idx]);
+  var link = e.target.closest('[data-lang]');
+  if (!link) return;
+  rememberLangChoice(link.getAttribute('data-lang'));
 });
+
+// ── 语言提示条 ──
+// 访客没亲手选过语言、浏览器语言又和这一页不同时，在页面底部提示有对应语言版本，点了才去。
+// 不自动跳转：搜索引擎的抓取程序用英文浏览器，自动跳转会让它收录不到中文和日文页。
+var LANG_SUGGEST_TEXT = {
+  ja: { text: 'このページは日本語でもご覧いただけます。', link: '日本語で見る', close: '閉じる' },
+  en: { text: 'This page is also available in English.', link: 'View in English', close: 'Close' },
+  zh: { text: '本页面也有中文版。', link: '查看中文版', close: '关闭' }
+};
+var LANG_BAR_DISMISSED_KEY = 'kissho-lang-bar-dismissed';
+
+function browserLang() {
+  var tags = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+  for (var i = 0; i < tags.length; i++) {
+    var base = String(tags[i]).toLowerCase().split('-')[0];
+    if (base === 'ja' || base === 'zh' || base === 'en') return base;
+  }
+  return 'en';
+}
+
+function initLangSuggestion() {
+  var choice = null;
+  var dismissed = false;
+  try {
+    choice = localStorage.getItem(LANG_CHOICE_KEY);
+    dismissed = sessionStorage.getItem(LANG_BAR_DISMISSED_KEY) === '1';
+  } catch (e) {}
+  if (choice || dismissed) return;
+  var target = browserLang();
+  if (target === PAGE_LANG || !LANG_SUGGEST_TEXT[target]) return;
+
+  var t = LANG_SUGGEST_TEXT[target];
+  var bar = document.createElement('div');
+  bar.className = 'lang-suggest';
+  bar.setAttribute('role', 'region');
+  bar.setAttribute('lang', LANG_ATTR[target]);
+  bar.innerHTML =
+    '<span class="lang-suggest-text">' + t.text + '</span>' +
+    '<a class="lang-suggest-link" href="' + pageUrlFor(target) + '" hreflang="' + LANG_ATTR[target] + '" data-lang="' + target + '">' + t.link + '</a>' +
+    '<button class="lang-suggest-close" type="button" aria-label="' + t.close + '">&times;</button>';
+  bar.querySelector('.lang-suggest-close').addEventListener('click', function() {
+    try { sessionStorage.setItem(LANG_BAR_DISMISSED_KEY, '1'); } catch (e) {}
+    bar.remove();
+  });
+  document.body.appendChild(bar);
+}
+if (!IS_BUILD) initLangSuggestion();
 
 // ── Mobile nav toggle ──
 var navToggle = document.getElementById('navToggle');

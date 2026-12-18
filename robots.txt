@@ -3,7 +3,6 @@
 
 User-agent: *
 Allow: /
-Disallow: /footer.html
 
 # 点名写出各家 AI 爬虫，表示明确欢迎（搜索用的和训练用的都放开）
 User-agent: OAI-SearchBot
@@ -17,6 +16,5 @@ User-agent: Perplexity-User
 User-agent: Google-Extended
 User-agent: Applebot-Extended
 Allow: /
-Disallow: /footer.html
 
 Sitemap: https://www.kissho.school/sitemap.xml

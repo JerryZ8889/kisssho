@@ -48,3 +48,6 @@ readme.md
 
 # 设计主题抽屉（本地文档）
 design/
+
+# 生成的网站（Vercel 上线时自动生成）
+dist/

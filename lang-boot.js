@@ -1,20 +1,15 @@
-// 在页面画出来之前定下语言（每页 <head> 里最先加载，必须同步执行）。
-// 访客选过语言就用选过的；没选过就看浏览器语言：日文→日文，中文→中文，英文和其他语言→英文。
-// 规则和 MAP、学伴一样。页面 HTML 里写的是中文，语言不是中文时先把页面藏起来，
-// 等 script.js 换好文字再显示，所以访客不会先看到一闪而过的中文。
+// 每页 <head> 里最先加载，必须同步执行。
+// 三种语言各有自己的网址（中文 /、英文 /en/、日文 /ja/），这一页是什么语言由 <html lang> 决定。
+// 只有一种情况会换页：访客以前亲手点过语言按钮（存在 kissho-lang-choice），而这一页是另一种语言，
+// 就在页面画出来之前直接换到那种语言的同一页，免得先闪一下别的语言。
+// 没点过的访客不跳转（script.js 会在页面底部提示有对应语言版本）；搜索引擎的抓取程序不存这个选择，所以也不会被跳走。
 (function () {
-  var lang = null;
-  try { lang = localStorage.getItem('kissho-lang'); } catch (e) {}
-  if (lang !== 'zh' && lang !== 'en' && lang !== 'ja') {
-    var tags = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
-    lang = 'en';
-    for (var i = 0; i < tags.length; i++) {
-      var base = String(tags[i]).toLowerCase().split('-')[0];
-      if (base === 'ja' || base === 'zh' || base === 'en') { lang = base; break; }
-    }
-  }
-  window.kisshoInitialLang = lang;
-  var root = document.documentElement;
-  root.lang = lang === 'zh' ? 'zh-CN' : lang;
-  if (lang !== 'zh') root.setAttribute('data-lang-pending', '');
+  var attr = (document.documentElement.getAttribute('lang') || '').toLowerCase();
+  var page = attr.indexOf('ja') === 0 ? 'ja' : attr.indexOf('en') === 0 ? 'en' : 'zh';
+  var choice = null;
+  try { choice = localStorage.getItem('kissho-lang-choice'); } catch (e) {}
+  var base = { zh: '/', en: '/en/', ja: '/ja/' }[choice];
+  if (!base || choice === page) return;
+  var file = location.pathname.split('/').pop();
+  location.replace(base + (file === 'index.html' ? '' : file) + location.search + location.hash);
 })();
