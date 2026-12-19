@@ -15,7 +15,7 @@ var IS_BUILD = !!window.__KISSHO_BUILD__;
 // 访客亲手选过的语言（点了语言按钮或提示条）。lang-boot.js 据此把访客带到对应语言的同一页
 var LANG_CHOICE_KEY = 'kissho-lang-choice';
 var SITE_ORIGIN = 'https://www.kissho.school';
-var DEFAULT_SHARE_IMAGE = '/图片/mejiro.jpg';
+var SHARE_CARD = { zh: '/brand/share-card-zh.png', en: '/brand/share-card-en.png', ja: '/brand/share-card-ja.png' };
 var NAV_TOGGLE_LABELS = {
   zh: { open: '打开菜单', close: '关闭菜单' },
   en: { open: 'Open menu', close: 'Close menu' },
@@ -476,30 +476,19 @@ function ensureHeadElement(selector, tagName, attrs) {
   return el;
 }
 
-function detectShareImageUrl() {
+// 链接分享时的预览图：文章页用文章自己的封面图；其他页面用对应语言的分享卡片（1200×630，见 brand/make-share-card.py）
+function detectShareImageUrl(lang) {
   var explicit = document.querySelector('meta[name="kissho:share-image"]');
   if (explicit && explicit.getAttribute('content')) {
     return absoluteSiteUrl(explicit.getAttribute('content'));
   }
 
-  var selectors = [
-    '.hero-image img',
-    '.article-cover img',
-    '.about-photo img',
-    '.article-image img',
-    '.tool-visual img',
-    '.contact-qr img',
-    'img'
-  ];
-
-  for (var i = 0; i < selectors.length; i += 1) {
-    var img = document.querySelector(selectors[i]);
-    if (img && img.getAttribute('src')) {
-      return absoluteSiteUrl(img.getAttribute('src'));
-    }
+  if (currentPageFile().indexOf('article-') === 0) {
+    var cover = document.querySelector('.article-cover img') || document.querySelector('.article-image img');
+    if (cover && cover.getAttribute('src')) return absoluteSiteUrl(cover.getAttribute('src'));
   }
 
-  return absoluteSiteUrl(DEFAULT_SHARE_IMAGE);
+  return absoluteSiteUrl(SHARE_CARD[lang] || SHARE_CARD.zh);
 }
 
 function syncHeadMetadata(lang) {
@@ -527,7 +516,7 @@ function syncHeadMetadata(lang) {
   var canonicalUrl = (staticCanonical && staticCanonical.getAttribute('href')) || absoluteSiteUrl(currentPagePath());
   var locale = lang === 'zh' ? 'zh_CN' : lang === 'ja' ? 'ja_JP' : 'en_US';
   var ogType = pageFile.indexOf('article-') === 0 ? 'article' : 'website';
-  var shareImage = detectShareImageUrl();
+  var shareImage = detectShareImageUrl(lang);
 
   ensureHeadElement('link[rel="canonical"]', 'link', { rel: 'canonical', href: canonicalUrl });
   ensureHeadElement('link[rel="icon"]', 'link', {
