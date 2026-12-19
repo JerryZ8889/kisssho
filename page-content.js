@@ -106,10 +106,10 @@
         description: '品川インターナショナルスクールを、校風・設備・MAP・出願スピードまで保護者目線でまとめた訪問レポートです。',
         html: buildArticleInner({
           backLabel: '記事一覧へ戻る',
-          kicker: '学校訪問 · 第10回',
+          kicker: '学校見学 · 第10回',
           title: '品川インターナショナルスクール: <br>訪問レポート',
           subtitle: '規模は大きくなくても、設計がとても実務的。東京で見た学校の中でも印象に残る一校でした。',
-          metaItems: ['吉祥書院 発行', '2023年1月訪問', '学校訪問 · 出願プロセス'],
+          metaItems: ['吉祥書院 発行', '2023年1月訪問', '学校見学 · 出願プロセス'],
           cover: { src: '/images/articles/kissho-shinagawa-entrance.jpg', alt: '品川インターナショナルスクールの入口', style: 'object-position:center 78%;' },
           body: '' +
             '<section class="section"><div class="container container--narrow"><div class="article-content">' +
@@ -222,10 +222,10 @@
         description: 'カリキュラム、英語力、通学、予算まで、東京のインターナショナルスクール選びを整理するための実務的なフレームです。',
         html: buildArticleInner({
           backLabel: '記事一覧へ戻る',
-          kicker: '選校方法論',
+          kicker: '学校選びの方法',
           title: '東京のインターナショナルスクール: <br>どう選ぶか',
           subtitle: 'わが家の経験と、多くのご家庭を伴走してきた実務の中から整理した判断フレームです。',
-          metaItems: ['吉祥書院 発行', '選校方法論', '2026年3月'],
+          metaItems: ['吉祥書院 発行', '学校選びの方法', '2026年3月'],
           cover: { src: '/images/articles/kissho-school-selection-family-festival.jpg', alt: '学校キャンパスを歩く' },
           body: '' +
             '<section class="section"><div class="container container--narrow"><div class="article-content">' +

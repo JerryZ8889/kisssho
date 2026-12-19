@@ -34,7 +34,7 @@ export function absoluteUrl(pathname) {
   return new URL(encodeURI(decodeURI(pathname)), ORIGIN + '/').href;
 }
 
-// 机构信息：只写网站上已经公开的事实。社交账号链接（sameAs）等 Jerry 提供后再加。
+// 机构信息：只写网站上已经公开的事实。sameAs 是官方账号主页（去掉分享链接里的跟踪参数）；有新账号再加。
 const ORG_ID = ORIGIN + '/#organization';
 const FOUNDER_ID = ORIGIN + '/#founder';
 const WEBSITE_ID = ORIGIN + '/#website';
@@ -108,7 +108,8 @@ export function structuredData(lang, page, info) {
           areaServed: { '@type': 'City', name: 'Tokyo' },
           availableLanguage: ['zh', 'en', 'ja'],
           knowsAbout: text.knowsAbout,
-          founder: { '@id': FOUNDER_ID }
+          founder: { '@id': FOUNDER_ID },
+          sameAs: ['https://www.xiaohongshu.com/user/profile/5a17845d4eacab5bffbb4bb6']
         },
         {
           '@type': 'Person',
