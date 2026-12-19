@@ -174,7 +174,7 @@ body.redesign .hero h1 { font-size: 62px; line-height: 1.22; margin-top: 22px; f
 body.redesign .hero h1 em { font-style: normal; color: #fff; position: relative; white-space: nowrap; }
 body.redesign .hero h1 em::after { content: ""; position: absolute; left: 2px; right: 2px; bottom: -9.25px; height: 8px; background: rgba(174,53,40,.85); z-index: -1; }
 /* 长标题：只在文案里用 <wbr>/<br> 标出的词组边界换行，避免把"インターナショナル""咨询"拆开（2026-12-19，见 DESIGN.md 多语言策略） */
-body.redesign h1:has(wbr) { word-break: keep-all; overflow-wrap: anywhere; line-break: strict; }
+body.redesign :is(h1, h2):has(wbr) { word-break: keep-all; overflow-wrap: anywhere; line-break: strict; }
 html[lang="ja"] body.redesign .hero h1:has(wbr) em { white-space: normal; text-decoration: underline; text-decoration-color: rgba(174,53,40,.85); text-decoration-thickness: 8px; text-underline-offset: 6px; text-decoration-skip-ink: none; }
 html[lang="ja"] body.redesign .hero h1:has(wbr) em::after { content: none; }
 body.redesign .hero p.lead { font-size: 18px; color: rgba(255,255,255,.84); margin-top: 20px; max-width: 560px; text-wrap: pretty; }
@@ -743,6 +743,9 @@ body.redesign .reveal { opacity: 1; transform: none; }
   body.redesign .container { padding: 0 24px; }
   body.redesign .hero { height: auto; min-height: 640px; padding-top: 96px; }
   body.redesign .hero h1 { font-size: 33px; }
+  /* 英文首页大标题的高亮词组"right international school"在手机上一行放不下，允许换行，下划线跟着换行 */
+  html[lang="en"] body.redesign .hero h1 em { white-space: normal; text-decoration: underline; text-decoration-color: rgba(174,53,40,.85); text-decoration-thickness: 8px; text-underline-offset: 6px; text-decoration-skip-ink: none; }
+  html[lang="en"] body.redesign .hero h1 em::after { content: none; }
   body.redesign .hero p.lead { font-size: 16px; }
   body.redesign .section-title { font-size: 29px; }
   body.redesign .finder-fields { grid-template-columns: 1fr; }
