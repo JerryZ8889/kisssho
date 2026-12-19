@@ -631,7 +631,7 @@ function applyI18n(lang) {
     '<div class="header-inner">' +
       '<a class="site-logo" href="' + pageUrlFor(PAGE_LANG, 'index.html') + '">' +
         '<img class="site-logo-mark" src="/kissho-logo-mark.svg" alt="" aria-hidden="true" />' +
-        '<span class="site-logo-text"><span class="site-logo-zh" data-i18n-zh="吉祥书院" data-i18n-en="吉祥书院" data-i18n-ja="吉祥書院">吉祥书院</span><span class="site-logo-en en">KISSHO SCHOOL</span></span>' +
+        '<span class="site-logo-text"><span class="site-logo-zh" data-i18n-zh="吉祥书院" data-i18n-en="吉祥書院" data-i18n-ja="吉祥書院">吉祥书院</span><span class="site-logo-en en">KISSHO SCHOOL</span></span>' +
       '</a>' +
       '<nav class="nav" id="mainNav">' +
         navLinks +
@@ -649,7 +649,7 @@ function applyI18n(lang) {
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <div class="footer-logo-text"><span style="letter-spacing:0.2em;" data-i18n-zh="吉祥书院" data-i18n-en="吉祥书院" data-i18n-ja="吉祥書院">吉祥书院</span> <span class="en" style="font-weight:400;font-size:0.85rem;opacity:0.6;margin-left:1.1em;">KISSHO SCHOOL</span></div>
+        <div class="footer-logo-text"><span style="letter-spacing:0.2em;" data-i18n-zh="吉祥书院" data-i18n-en="吉祥書院" data-i18n-ja="吉祥書院">吉祥书院</span> <span class="en" style="font-weight:400;font-size:0.85rem;opacity:0.6;margin-left:1.1em;">KISSHO SCHOOL</span></div>
         <p class="footer-brand-desc" data-i18n="footer.brand_desc">吉祥书院立足东京，为家庭提供国际学校升学咨询、个性化学习辅导和自主研发的教育软件。</p>
         <p class="footer-brand-desc" style="font-size:0.78rem;opacity:0.5;" data-i18n="contact.address.value">東京都豊島区目白５丁目８番１９号 吉祥ビル</p>
       </div>
