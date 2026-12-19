@@ -63,7 +63,7 @@ const ORG_TEXT = {
 const ORG_REF = {
   '@type': 'Organization',
   '@id': ORG_ID,
-  name: '吉祥书院 KISSHO',
+  name: '吉祥书院 KISSHO SCHOOL',
   url: ORIGIN + '/'
 };
 
@@ -88,9 +88,9 @@ export function structuredData(lang, page, info) {
         {
           '@type': ['EducationalOrganization', 'LocalBusiness'],
           '@id': ORG_ID,
-          name: '吉祥书院 KISSHO',
+          name: '吉祥书院 KISSHO SCHOOL',
           legalName: '吉祥株式会社',
-          alternateName: ['KISSHO', '吉祥书院', '吉祥書院', 'KISSHO K.K.', '吉祥株式会社'],
+          alternateName: ['KISSHO SCHOOL', 'KISSHO', '吉祥书院', '吉祥書院', '吉祥株式会社'],
           description: info.description,
           url: ORIGIN + '/',
           logo: absoluteUrl('/吉祥株式会社 logo 浅色.svg'),
@@ -125,7 +125,7 @@ export function structuredData(lang, page, info) {
           '@type': 'WebSite',
           '@id': WEBSITE_ID,
           url: ORIGIN + '/',
-          name: 'KISSHO 吉祥书院',
+          name: '吉祥书院 KISSHO SCHOOL',
           inLanguage: ['zh-CN', 'en', 'ja'],
           publisher: { '@id': ORG_ID }
         },

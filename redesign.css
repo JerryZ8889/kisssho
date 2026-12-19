@@ -103,7 +103,7 @@ body.redesign .site-logo { gap: 12px; }
 body.redesign .site-logo-mark { width: 53px; height: 53px; }
 body.redesign .site-logo-text { text-align: center; gap: 6px; }
 body.redesign .site-logo-zh { font: 700 22px/1.1 "Noto Serif SC", "Songti SC", serif; letter-spacing: .42em; margin-right: -.42em; color: var(--red); }
-body.redesign .site-logo-en { font: 600 11.8px/1.05 Georgia, serif; letter-spacing: .58em; margin-right: -.58em; color: #785834; }
+body.redesign .site-logo-en { font: 600 10.6px/1.05 Georgia, serif; letter-spacing: .2em; margin-right: -.2em; color: #785834; white-space: nowrap; }
 
 body.redesign .site-header .nav { flex: 0 0 auto; margin-left: auto; margin-right: 25px; padding-right: 0; gap: 28px; }
 body.redesign .nav-link { font-size: 16px; color: var(--ink); border-bottom: none; padding: 6px 0; position: relative; }

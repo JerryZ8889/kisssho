@@ -24,16 +24,16 @@ var NAV_TOGGLE_LABELS = {
 var PAGE_META_FALLBACKS = {
   'contact.html': {
     zh: {
-      title: '联系我们 | KISSHO 吉祥书院',
+      title: '联系我们 | 吉祥书院 KISSHO SCHOOL',
       description: '通过微信、小红书、电话或邮件联系吉祥书院，开始您的东京国际学校咨询。'
     },
     en: {
-      title: 'Contact | KISSHO',
-      description: 'Reach KISSHO via WeChat, Xiaohongshu, phone, or email to start your Tokyo international school consultation.'
+      title: 'Contact | KISSHO SCHOOL',
+      description: 'Reach KISSHO SCHOOL via WeChat, Xiaohongshu, phone, or email to start your Tokyo international school consultation.'
     },
     ja: {
-      title: 'お問い合わせ | KISSHO',
-      description: 'WeChat、電話、メールなどから KISSHO に連絡し、東京のインターナショナルスクール相談を始められます。'
+      title: 'お問い合わせ | KISSHO SCHOOL',
+      description: 'WeChat、電話、メールなどから KISSHO SCHOOL に連絡し、東京のインターナショナルスクール相談を始められます。'
     }
   }
 };
@@ -74,7 +74,7 @@ var T = {
     'about.kicker':'About Us','about.title':'吉祥书院',
     'about.tagline':'陪伴每一个家庭，走进最适合的国际学校。',
     'about.quote':'我们是和您走在同一条路上的家长',
-    'about.brand':'吉祥书院（KISSHO）是吉祥株式会社旗下的教育品牌，立足日本东京，专注于国际学校升学咨询、个性化学习辅导与教育软件研发。',
+    'about.brand':'吉祥书院（KISSHO SCHOOL）是吉祥株式会社旗下的教育品牌，立足日本东京，专注于国际学校升学咨询、个性化学习辅导与教育软件研发。',
     'about.story1':'多年前，我们带着四个孩子从上海来到东京。孩子们从上海德威国际学校（Dulwich College Shanghai）转入清泉国际学校（Seisen International School）。从选校、备考、面试到正式入学，每一步我们都亲身走过，也切身体会过其中的迷茫与焦虑。',
     'about.story2':'东京的国际学校各具特色，课程体系、教育理念与招生要求也不尽相同。然而，相关信息分散，中文资料有限，许多家庭往往只能依靠零散的信息和口口相传的经验做出重要的教育决策。',
     'about.map':'我们希望把自己走过的路，变成一张清晰的地图，让后来的家庭少走一些弯路。',
@@ -171,11 +171,11 @@ var T = {
   en: {
     'nav.home':'Home','nav.schools':'Schools','nav.articles':'Insights',
     'nav.tools':'Software','nav.services':'Consulting','nav.about':'About','nav.contact':'Contact',
-    'footer.brand_desc':'Based in Tokyo, KISSHO helps families apply to international schools, offers one-on-one tutoring, and develops educational software.',
+    'footer.brand_desc':'Based in Tokyo, KISSHO SCHOOL helps families apply to international schools, offers one-on-one tutoring, and develops educational software.',
     'footer.nav_schools':'Schools','footer.nav_articles':'Insights',
     'footer.nav_tools':'Software','footer.nav_services':'Consulting','footer.nav_about':'About',
     'footer.contact_wechat':'WeChat: 13732203788',
-    'footer.contact_xhs':'Xiaohongshu · KISSHO: 422507043',
+    'footer.contact_xhs':'Xiaohongshu · KISSHO SCHOOL: 422507043',
     'footer.contact_phone':'+81 80-7280-1958',
     'footer.contact_email':'service@kissho.school',
     'index.hero.kicker':'Tokyo International School Consulting',
@@ -196,15 +196,15 @@ var T = {
     'index.article2.excerpt':'What are the differences between IB, A-Level, and AP? Which is right for your child? All explained in one place.',
     'index.article3.title':'MAP Test Prep Guide — Understanding Adaptive Testing',
     'index.article3.excerpt':'What is MAP? How do you read RIT scores? What pitfalls do Chinese students often run into? From test mechanics to prep strategy.',
-    'index.about.kicker':'About Us','index.about.title':'About KISSHO',
+    'index.about.kicker':'About Us','index.about.title':'About KISSHO SCHOOL',
     'index.about.quote':'"Walking alongside you and your child, towards an international school that\'s a better fit."',
-    'index.about.desc1':'KISSHO began with our search for a school for our four children. When they transferred from Dulwich College Shanghai to Seisen International School in Tokyo, we went through every step as a family, from choosing a school and preparing for entrance exams to interviewing and enrolling.',
+    'index.about.desc1':'KISSHO SCHOOL began with our search for a school for our four children. When they transferred from Dulwich College Shanghai to Seisen International School in Tokyo, we went through every step as a family, from choosing a school and preparing for entrance exams to interviewing and enrolling.',
     'index.about.desc2':'We’ve worked in education for more than a decade. We’ve drawn on our experience in product design and data analysis to build a school database and tools that make it easier to compare schools. We love what we do, and we take the time to get to know your family so we can help you find the right school for your child.',
     'index.about.btn':'Learn More',
-    'about.kicker':'About Us','about.title':'KISSHO',
+    'about.kicker':'About Us','about.title':'KISSHO SCHOOL',
     'about.tagline':'Helping you find the right international school for your child.',
     'about.quote':'We’ve been where you are.',
-    'about.brand':'Based in Tokyo, KISSHO helps families choose and apply to international schools. We also offer one-on-one tutoring and develop educational software. KISSHO is the education brand of 吉祥株式会社 (KISSHO K.K.).',
+    'about.brand':'Based in Tokyo, KISSHO SCHOOL helps families choose and apply to international schools. We also offer one-on-one tutoring and develop educational software. KISSHO SCHOOL is the education brand of 吉祥株式会社 (KISSHO K.K.).',
     'about.story1':'Years ago, we moved from Shanghai to Tokyo with our four children. They transferred from Dulwich College Shanghai to Seisen International School. From choosing a school and preparing for tests to interviews and enrollment, we remember how uncertain each step could feel.',
     'about.story2':'Each international school in Tokyo has its own curriculum, approach to teaching, and admissions requirements. When we were looking, the information we needed was scattered across different websites, and very little was available in Chinese. Like many families, we often relied on tips from other parents.',
     'about.map':'We wanted to turn the path we took into a clear map, so other families could find their way more easily.',
@@ -212,11 +212,11 @@ var T = {
     'about.software':'Watching our children grow, we saw how differently they learn and what sparks each child’s curiosity. We developed <a href="tools.html#catherine">AI Personal Tutor</a> and <a href="tools.html#map">MAP Practice &amp; Growth</a> to make personalized learning part of everyday life.',
     'about.story4':'We believe the best school is the one that fits your child.',
     'about.closing':'We’re here for you every step of the way.',
-    'about.founder.kicker':'KISSHO','about.founder.title':'Meet the Founder',
+    'about.founder.kicker':'KISSHO SCHOOL','about.founder.title':'Meet the Founder',
     'about.founder.background':'I graduated from the University of Paris with a degree in mathematics and computer applications. I spent more than a decade starting and running businesses in mobile technology, including a company with annual revenue of over RMB 3 billion.',
     'about.founder.family':'As a father of four, I helped my children transfer from Dulwich College Shanghai to Seisen International School in Tokyo. We compared schools and curricula, prepared for assessments and interviews, and watched our children settle in and grow. I’ve been closely involved in international education ever since.',
-    'about.founder.motivation':'I started KISSHO because I knew how much was riding on those decisions for my own children. I understand how hard it can be for parents to sort through their options and feel confident about their choice.',
-    'about.founder.work':'At KISSHO, we study how Tokyo’s international schools teach, what they look for in applicants, and how they assess students. We cover programs including IB, A-Level, and AP. Drawing on years of experience in product design and data analysis, we’ve built a school database and comparison tools to help us tailor our advice to each child’s background and stage of development.',
+    'about.founder.motivation':'I started KISSHO SCHOOL because I knew how much was riding on those decisions for my own children. I understand how hard it can be for parents to sort through their options and feel confident about their choice.',
+    'about.founder.work':'At KISSHO SCHOOL, we study how Tokyo’s international schools teach, what they look for in applicants, and how they assess students. We cover programs including IB, A-Level, and AP. Drawing on years of experience in product design and data analysis, we’ve built a school database and comparison tools to help us tailor our advice to each child’s background and stage of development.',
     'about.founder.technology':'We’re also exploring how AI can make learning more personal. We’ve developed Catherine AI Personal Tutor, MAP practice tests, and targeted exercises so more children can get the kind of support that works for them.',
     'about.founder.belief':'We believe every child grows at their own pace. Education should help children discover what they’re capable of, find their own direction, and develop the skills to pursue their dreams.',
     'about.company.kicker':'Company Information','about.company.title':'Company Info',
@@ -240,7 +240,7 @@ var T = {
     'contact.desc':'Choose whichever channel works best for you, and let\'s talk about your child\'s international school journey.',
     'contact.wechat.name':'WeChat','contact.wechat.number':'WeChat ID: 13732203788',
     'contact.wechat.hint':'Please let us know what grade your child is in now and when you’d like them to start.',
-    'contact.xhs.name':'Xiaohongshu','contact.xhs.number':'KISSHO: 422507043',
+    'contact.xhs.name':'Xiaohongshu','contact.xhs.number':'KISSHO SCHOOL: 422507043',
     'contact.xhs.hint':'Follow us for the latest news and in-depth content on Tokyo international schools',
     'contact.phone.name':'Phone','contact.phone.hint':'Call us — let\'s find the right Tokyo international school together',
     'contact.email.name':'Email','contact.email.hint':'We reply quickly, except late at night',
@@ -268,16 +268,16 @@ var T = {
     'articles.filter.map':'MAP Prep',
     'articles.card1.title':'Shinagawa International School — Small but Complete',
     'articles.card1.excerpt':'Having visited 15 international schools in Tokyo, Shinagawa International was one of my most surprising finds. Dual IB programs, two campuses, a gym across the street.',
-    'articles.card1.date':'KISSHO · Visited January 2023',
+    'articles.card1.date':'KISSHO SCHOOL · Visited January 2023',
     'articles.card2.title':'How to Choose a Tokyo International School — A Guide from Those Who\'ve Been There',
     'articles.card2.excerpt':'From curriculum systems to application processes, from your child\'s English level to parent interview preparation. A clear framework to find the right direction for your family.',
-    'articles.card2.date':'KISSHO · March 2026',
+    'articles.card2.date':'KISSHO SCHOOL · March 2026',
     'articles.card3.title':'IB, A-Level, AP — A Complete Guide to the Three Major Curricula',
     'articles.card3.excerpt':'What are the differences between IB, A-Level, and AP? Which suits your child? From daily study to university applications — all explained.',
-    'articles.card3.date':'KISSHO · October 2025',
+    'articles.card3.date':'KISSHO SCHOOL · October 2025',
     'articles.card4.title':'MAP Test Prep Guide — Understanding Adaptive Testing',
     'articles.card4.excerpt':'What is MAP? How do you read RIT scores? What pitfalls do Chinese students often run into? From test mechanics to detailed prep strategy.',
-    'articles.card4.date':'KISSHO · May 2026',
+    'articles.card4.date':'KISSHO SCHOOL · May 2026',
     'schools.kicker':'School Explorer','schools.title':'Tokyo International Schools',
     'schools.desc':'115 international schools in and around Tokyo. 23 areas · 14 curriculum types · tuition from ¥500K to ¥3M+. Use the filters to narrow down your search. (Continuously updated)',
     'schools.filter.region.label':'Region','schools.filter.region.all':'All Areas',
@@ -327,7 +327,7 @@ var T = {
     'index.article2.excerpt':'IB・A-Level・APの違いは？お子さまに合うのはどれ？一度で全部わかる解説。',
     'index.article3.title':'MAPテスト対策ガイド — 適応型テストを理解する',
     'index.article3.excerpt':'MAPとは？RITスコアの読み方は？中国人生徒がつまずきやすいポイントは？試験の仕組みから対策まで。',
-    'index.about.kicker':'About Us','index.about.title':'KISSHOについて',
+    'index.about.kicker':'About Us','index.about.title':'KISSHO SCHOOLについて',
     'index.about.quote':'「保護者の皆さまとお子さまに寄り添い、より合うインターナショナルスクールへ。」',
     'index.about.desc1':'吉祥書院の原点は、わが家の4人の子どもたちの学校選びです。上海のダリッジ・カレッジ（Dulwich College Shanghai）から東京の清泉インターナショナルスクール（Seisen International School）への転校にあたり、学校探しから受験準備、面接、入学まで、私たちも親として一つひとつ経験してきました。',
     'index.about.desc2':'私たちは10年以上にわたり教育に携わり、プロダクト開発とデータ分析の経験を生かして、学校情報のデータベースや比較ツールを作ってきました。教育の仕事が好きだからこそ、ご家庭ごとにじっくりお話を伺い、お子さまにいちばん合う学校を一緒に探します。',
@@ -335,7 +335,7 @@ var T = {
     'about.kicker':'About Us','about.title':'吉祥書院',
     'about.tagline':'お子さまに合うインターナショナルスクールを、ご家族と一緒に探します。',
     'about.quote':'私たちも、子どもの学校選びに悩んだ親です。',
-    'about.brand':'吉祥書院（KISSHO）は、吉祥株式会社が運営する教育ブランドです。東京を拠点に、インターナショナルスクールへの進学相談やお子さま一人ひとりに合わせた学習指導、教育ソフトウェアの開発・運営を行っています。',
+    'about.brand':'吉祥書院（KISSHO SCHOOL）は、吉祥株式会社が運営する教育ブランドです。東京を拠点に、インターナショナルスクールへの進学相談やお子さま一人ひとりに合わせた学習指導、教育ソフトウェアの開発・運営を行っています。',
     'about.story1':'数年前、私たちは4人の子どもと上海から東京に移り、子どもたちは上海のダリッジ・カレッジ（Dulwich College Shanghai）から清泉インターナショナルスクール（Seisen International School）に転校しました。学校選びから受験準備、面接、入学まで、一つひとつの段階で私たち自身も迷いや不安を感じてきました。',
     'about.story2':'東京のインターナショナルスクールは、カリキュラムも教育方針も入学要件もさまざまです。情報は各所に散らばり、中国語で読める資料も限られています。多くのご家庭が、断片的な情報や口コミを頼りに大切な進路を決めています。',
     'about.map':'これから学校を探すご家庭には、私たちが迷ったところで少しでも道筋が見えるように。そんな思いから、自分たちの経験を一枚の地図のようにまとめることにしました。',
@@ -539,7 +539,7 @@ function syncHeadMetadata(lang) {
   ensureHeadElement('meta[property="og:description"]', 'meta', { property: 'og:description', content: description });
   ensureHeadElement('meta[property="og:type"]', 'meta', { property: 'og:type', content: ogType });
   ensureHeadElement('meta[property="og:url"]', 'meta', { property: 'og:url', content: canonicalUrl });
-  ensureHeadElement('meta[property="og:site_name"]', 'meta', { property: 'og:site_name', content: ({ zh: 'KISSHO 吉祥书院', en: 'KISSHO', ja: 'KISSHO 吉祥書院' })[lang] || 'KISSHO 吉祥书院' });
+  ensureHeadElement('meta[property="og:site_name"]', 'meta', { property: 'og:site_name', content: ({ zh: '吉祥书院 KISSHO SCHOOL', en: 'KISSHO SCHOOL', ja: '吉祥書院 KISSHO SCHOOL' })[lang] || '吉祥书院 KISSHO SCHOOL' });
   ensureHeadElement('meta[property="og:locale"]', 'meta', { property: 'og:locale', content: locale });
   ensureHeadElement('meta[property="og:image"]', 'meta', { property: 'og:image', content: shareImage });
   ensureHeadElement('meta[name="twitter:card"]', 'meta', { name: 'twitter:card', content: 'summary_large_image' });
@@ -631,7 +631,7 @@ function applyI18n(lang) {
     '<div class="header-inner">' +
       '<a class="site-logo" href="' + pageUrlFor(PAGE_LANG, 'index.html') + '">' +
         '<img class="site-logo-mark" src="/kissho-logo-mark.svg" alt="" aria-hidden="true" />' +
-        '<span class="site-logo-text"><span class="site-logo-zh" data-i18n-zh="吉祥书院" data-i18n-en="吉祥书院" data-i18n-ja="吉祥書院">吉祥书院</span><span class="site-logo-en en">KISSHO</span></span>' +
+        '<span class="site-logo-text"><span class="site-logo-zh" data-i18n-zh="吉祥书院" data-i18n-en="吉祥书院" data-i18n-ja="吉祥書院">吉祥书院</span><span class="site-logo-en en">KISSHO SCHOOL</span></span>' +
       '</a>' +
       '<nav class="nav" id="mainNav">' +
         navLinks +
@@ -649,7 +649,7 @@ function applyI18n(lang) {
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <div class="footer-logo-text"><span style="letter-spacing:0.2em;" data-i18n-zh="吉祥书院" data-i18n-en="吉祥书院" data-i18n-ja="吉祥書院">吉祥书院</span> <span class="en" style="font-weight:400;font-size:0.85rem;opacity:0.6;margin-left:1.1em;">KISSHO</span></div>
+        <div class="footer-logo-text"><span style="letter-spacing:0.2em;" data-i18n-zh="吉祥书院" data-i18n-en="吉祥书院" data-i18n-ja="吉祥書院">吉祥书院</span> <span class="en" style="font-weight:400;font-size:0.85rem;opacity:0.6;margin-left:1.1em;">KISSHO SCHOOL</span></div>
         <p class="footer-brand-desc" data-i18n="footer.brand_desc">吉祥书院立足东京，为家庭提供国际学校升学咨询、个性化学习辅导和自主研发的教育软件。</p>
         <p class="footer-brand-desc" style="font-size:0.78rem;opacity:0.5;" data-i18n="contact.address.value">東京都豊島区目白５丁目８番１９号 吉祥ビル</p>
       </div>

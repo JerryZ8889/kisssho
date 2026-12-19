@@ -41,14 +41,14 @@
   var pages = {
     'article-shinagawa.html': {
       en: {
-        title: 'Shinagawa International School Visit | KISSHO',
+        title: 'Shinagawa International School Visit | KISSHO SCHOOL',
         description: 'A candid visit review of Shinagawa International School, from campus feel and academics to MAP testing and admissions pace.',
         html: buildArticleInner({
           backLabel: 'Back to Insights',
           kicker: 'School Visit · No.10',
           title: 'Shinagawa International School: <br>An In-Depth Visit',
           subtitle: 'Compact in scale, but thoughtfully built. Among the 15 Tokyo schools I visited, this was one of the most memorable.',
-          metaItems: ['Published by KISSHO', 'Visited January 2023', 'School Visit · Admissions Journey'],
+          metaItems: ['Published by KISSHO SCHOOL', 'Visited January 2023', 'School Visit · Admissions Journey'],
           cover: { src: '/images/articles/kissho-shinagawa-entrance.jpg', alt: 'Entrance to Shinagawa International School', style: 'object-position:center 78%;' },
           body: '' +
             '<section class="section"><div class="container container--narrow"><div class="article-content">' +
@@ -102,7 +102,7 @@
         })
       },
       ja: {
-        title: '品川インターナショナルスクール訪問記 | KISSHO',
+        title: '品川インターナショナルスクール訪問記 | KISSHO SCHOOL',
         description: '品川インターナショナルスクールを、校風・設備・MAP・出願スピードまで保護者目線でまとめた訪問レポートです。',
         html: buildArticleInner({
           backLabel: '記事一覧へ戻る',
@@ -164,14 +164,14 @@
     },
     'article-school-selection.html': {
       en: {
-        title: 'How to Choose a Tokyo International School | KISSHO',
+        title: 'How to Choose a Tokyo International School | KISSHO SCHOOL',
         description: 'A practical framework for choosing among 100+ international schools in Tokyo, from curriculum and English level to commuting and budget.',
         html: buildArticleInner({
           backLabel: 'Back to Insights',
           kicker: 'Methodology',
           title: 'How to Choose a Tokyo International School',
           subtitle: 'A framework built from our own family’s path and years of accompanying other families through the same decisions.',
-          metaItems: ['Published by KISSHO', 'Admissions Methodology', 'March 2026'],
+          metaItems: ['Published by KISSHO SCHOOL', 'Admissions Methodology', 'March 2026'],
           cover: { src: '/images/articles/kissho-school-selection-family-festival.jpg', alt: 'Walking into a school campus' },
           body: '' +
             '<section class="section"><div class="container container--narrow"><div class="article-content">' +
@@ -218,7 +218,7 @@
         })
       },
       ja: {
-        title: '東京のインターナショナルスクールの選び方 | KISSHO',
+        title: '東京のインターナショナルスクールの選び方 | KISSHO SCHOOL',
         description: 'カリキュラム、英語力、通学、予算まで、東京のインターナショナルスクール選びを整理するための実務的なフレームです。',
         html: buildArticleInner({
           backLabel: '記事一覧へ戻る',
@@ -273,14 +273,14 @@
     },
     'article-curriculum-guide.html': {
       en: {
-        title: 'IB, A-Level, AP Explained | KISSHO',
+        title: 'IB, A-Level, AP Explained | KISSHO SCHOOL',
         description: 'A practical guide to IB, A-Level, and AP for families choosing a Tokyo international school and planning for future university options.',
         html: buildArticleInner({
           backLabel: 'Back to Insights',
           kicker: 'Curriculum',
           title: 'IB, A-Level, AP: <br>A Practical Guide for Tokyo Families',
           subtitle: 'Choosing a school starts with choosing a curriculum. The curriculum determines how a child studies, how they are assessed, and which university routes stay open.',
-          metaItems: ['Published by KISSHO', 'Curriculum Guide', 'October 2025'],
+          metaItems: ['Published by KISSHO SCHOOL', 'Curriculum Guide', 'October 2025'],
           cover: { src: '/images/articles/kissho-curriculum-guide-cover.jpg', alt: 'IB, A-Level, and AP', style: 'object-position:center 65%;' },
           body: '' +
             '<section class="section"><div class="container container--narrow"><div class="article-content">' +
@@ -322,7 +322,7 @@
         })
       },
       ja: {
-        title: 'IB・A-Level・AP 解説 | KISSHO',
+        title: 'IB・A-Level・AP 解説 | KISSHO SCHOOL',
         description: '東京で学校を選ぶ家庭向けに、IB・A-Level・AP の違いと向き不向きを実務的に整理したガイドです。',
         html: buildArticleInner({
           backLabel: '記事一覧へ戻る',
@@ -366,14 +366,14 @@
     },
     'article-map-guide.html': {
       en: {
-        title: 'MAP Test Prep Guide | KISSHO',
+        title: 'MAP Test Prep Guide | KISSHO SCHOOL',
         description: 'What MAP Growth is, how to read RIT scores, and how Chinese-speaking families can prepare effectively for admissions and school use in Tokyo.',
         html: buildArticleInner({
           backLabel: 'Back to Insights',
           kicker: 'MAP Prep',
           title: 'MAP Test Prep Guide',
           subtitle: 'MAP is not a test you can cram for overnight, but it is absolutely a test you can prepare for in the right way.',
-          metaItems: ['Published by KISSHO', 'MAP Prep', 'May 2026'],
+          metaItems: ['Published by KISSHO SCHOOL', 'MAP Prep', 'May 2026'],
           cover: { src: '/images/articles/kissho-map-guide-growth-logo.png', alt: 'MAP Growth test guide', style: 'object-position:center 25%;' },
           body: '' +
             '<section class="section"><div class="container container--narrow"><div class="article-content">' +
@@ -416,7 +416,7 @@
         })
       },
       ja: {
-        title: 'MAP テスト対策ガイド | KISSHO',
+        title: 'MAP テスト対策ガイド | KISSHO SCHOOL',
         description: 'MAP Growth とは何か、RIT の見方、中国語家庭がどう備えるかを実務的にまとめたガイドです。',
         html: buildArticleInner({
           backLabel: '記事一覧へ戻る',
