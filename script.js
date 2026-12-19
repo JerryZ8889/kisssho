@@ -631,7 +631,7 @@ function applyI18n(lang) {
     '<div class="header-inner">' +
       '<a class="site-logo" href="' + pageUrlFor(PAGE_LANG, 'index.html') + '">' +
         '<img class="site-logo-mark" src="/kissho-logo-mark.svg" alt="" aria-hidden="true" />' +
-        '<span class="site-logo-text"><span class="site-logo-zh" data-i18n-zh="吉祥书院" data-i18n-en="吉祥書院" data-i18n-ja="吉祥書院">吉祥书院</span><span class="site-logo-en en">KISSHO SCHOOL</span></span>' +
+        '<span class="site-logo-text"><span class="site-logo-zh">吉祥書院</span><span class="site-logo-en en">KISSHO SCHOOL</span></span>' +
       '</a>' +
       '<nav class="nav" id="mainNav">' +
         navLinks +
