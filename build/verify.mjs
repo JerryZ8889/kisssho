@@ -11,7 +11,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import puppeteer from 'puppeteer-core';
-import { LANGS, LANG_ATTR, PAGES, pageUrl } from './site.mjs';
+import { LANGS, LANG_ATTR, PAGES, pageUrl, pageLangs } from './site.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const DIST = path.join(ROOT, 'dist');
@@ -88,17 +88,21 @@ async function snapshot(url, { oldLang, browserLangs, js = true, choice } = {}) 
 }
 
 // ── 1. 对照参照网站 ──
+// 只有中文版的页面（单校申请指南、常见问题）是新加的，参照网站上可能还没有，所以不对照；
+// 它们的语言按钮指向别的语言的 fallback 页（见 HTML 的 data-lang-fallback）。
+const FALLBACK = { 'faq.html': 'index.html' };
+const fallbackFor = (p) => FALLBACK[p.file] || (p.kind === 'school' ? 'schools.html' : 'index.html');
 for (const p of PAGES) {
-  for (const lang of LANGS) {
+  for (const lang of pageLangs(p)) {
     const label = `${pageUrl(lang, p.file)}`;
     const now = await snapshot(LOCAL + pageUrl(lang, p.file), { browserLangs: [LANG_ATTR[lang]] });
     if (now.errors.length) fail(`${label} 有报错：${now.errors.join(' | ')}`);
     if (now.data.lang !== LANG_ATTR[lang]) fail(`${label} 语言标记是 ${now.data.lang}`);
     if (now.data.bar) fail(`${label} 浏览器语言相同却出现了语言提示条`);
-    const expectLinks = ['ja', 'en', 'zh'].map((l) => pageUrl(l, p.file));
+    const expectLinks = ['ja', 'en', 'zh'].map((l) => pageUrl(l, pageLangs(p).includes(l) ? p.file : fallbackFor(p)));
     if (JSON.stringify(now.data.langLinks) !== JSON.stringify(expectLinks)) fail(`${label} 语言按钮链接不对：${now.data.langLinks}`);
 
-    if (COMPARE_ORIGIN !== 'none') {
+    if (COMPARE_ORIGIN !== 'none' && !p.langs) {
       const ref = await snapshot(COMPARE_ORIGIN + '/' + (p.file === 'index.html' ? '' : p.file), { oldLang: lang, browserLangs: [LANG_ATTR[lang]] });
       for (const key of ['title', 'description', 'nav', 'main', 'footer']) {
         const a = norm(JSON.stringify(ref.data[key]));
@@ -114,25 +118,27 @@ for (const p of PAGES) {
     await now.page.close();
   }
 }
-notes.push(COMPARE_ORIGIN === 'none' ? '跳过了对照' : `33 页已和 ${COMPARE_ORIGIN} 逐页对照`);
+notes.push(COMPARE_ORIGIN === 'none' ? '跳过了对照' : `三语页面已和 ${COMPARE_ORIGIN} 逐页对照（只有中文版的新页面不对照）`);
 
 // ── 2. 不跑脚本时 ──
 for (const p of PAGES) {
-  for (const lang of LANGS) {
+  for (const lang of pageLangs(p)) {
     const label = pageUrl(lang, p.file);
     const html = fs.readFileSync(path.join(DIST, pageUrl(lang, p.file), p.file === 'index.html' ? 'index.html' : ''), 'utf8');
     const canon = [...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map((m) => m[1]);
     if (canon.length !== 1 || !canon[0].endsWith(pageUrl(lang, p.file))) fail(`${label} 规范网址不对：${canon}`);
     const alternates = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)"/g)].map((m) => m[1]);
-    if (alternates.join(',') !== 'zh-CN,en,ja,x-default') fail(`${label} 语言互标不对：${alternates}`);
+    const expectAlt = pageLangs(p).length > 1 ? pageLangs(p).map((l) => LANG_ATTR[l]).concat('x-default') : pageLangs(p).map((l) => LANG_ATTR[l]);
+    if (alternates.join(',') !== expectAlt.join(',')) fail(`${label} 语言互标不对：${alternates}`);
     const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
     if (ld.length !== 1) fail(`${label} 结构化数据有 ${ld.length} 段`);
     else { try { JSON.parse(ld[0][1]); } catch (e) { fail(`${label} 结构化数据不是合法 JSON`); } }
     if (/data-lang-pending|contact-message-widget|lang-suggest"/.test(html)) fail(`${label} 静态网页里混进了只该在浏览器里出现的东西`);
   }
-  const off = await snapshot(LOCAL + pageUrl('ja', p.file), { js: false });
-  if (off.data.nav.length !== 7) fail(`${pageUrl('ja', p.file)} 不跑脚本时页头导航只有 ${off.data.nav.length} 项`);
-  if (off.data.lang !== 'ja') fail(`${pageUrl('ja', p.file)} 不跑脚本时语言是 ${off.data.lang}`);
+  const offLang = pageLangs(p).includes('ja') ? 'ja' : pageLangs(p)[0];
+  const off = await snapshot(LOCAL + pageUrl(offLang, p.file), { js: false });
+  if (off.data.nav.length !== 7) fail(`${pageUrl(offLang, p.file)} 不跑脚本时页头导航只有 ${off.data.nav.length} 项`);
+  if (off.data.lang !== LANG_ATTR[offLang]) fail(`${pageUrl(offLang, p.file)} 不跑脚本时语言是 ${off.data.lang}`);
   await off.page.close();
 }
 
@@ -149,6 +155,10 @@ for (const p of PAGES) {
   // 记住了日文后，再打开中文的咨询服务页 → 自动换到 /ja/services.html
   await s.page.goto(LOCAL + '/services.html', { waitUntil: 'networkidle0' });
   if (!s.page.url().endsWith('/ja/services.html')) fail(`选过日文后打开中文页没有换到日文：${s.page.url()}`);
+  // 记住了日文后，打开只有中文的申请指南 → 留在中文页（不跳到不存在的 /ja/ 页）
+  await s.page.goto(LOCAL + '/school-asij.html', { waitUntil: 'networkidle0' });
+  if (!s.page.url().endsWith('/school-asij.html') || s.page.url().includes('/ja/')) fail(`选过日文后打开中文申请指南被跳走了：${s.page.url()}`);
+  await s.page.goto(LOCAL + '/ja/services.html', { waitUntil: 'networkidle0' });
   // 在日文页点"中文"按钮 → 去中文页，并改记中文
   await Promise.all([s.page.waitForNavigation({ waitUntil: 'networkidle0' }), s.page.click('.site-header .lang-btn[data-lang="zh"]')]);
   if (!s.page.url().endsWith('/services.html') || s.page.url().includes('/ja/')) fail(`点中文按钮后到了 ${s.page.url()}`);

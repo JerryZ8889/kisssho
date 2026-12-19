@@ -429,6 +429,12 @@
         return 'Located in ' + region + ', offering ' + levels + ' with a ' + curriculum + ' pathway. Tuition band: ' + tuitionBand + '.';
       }
 
+      // 有中文申请指南的学校（只有中文版，所以只在中文页显示链接）。新增指南页时在这里加一行，并在 build/site.mjs 的 PAGES 里登记。
+      var GUIDE_PAGES = {
+        93: 'school-asij.html', 1: 'school-bst.html', 25: 'school-issh.html', 49: 'school-seisen.html',
+        7: 'school-nishimachi.html', 69: 'school-kist.html', 77: 'school-aoba.html', 6: 'school-tis.html'
+      };
+
       function renderCard(school) {
         var lang = currentLang();
         var name = lang === 'zh'
@@ -460,6 +466,7 @@
             }).join('') +
           '</div>' +
           '<p class="school-card-v2-desc">' + escapeHtml(desc) + '</p>' +
+          (lang === 'zh' && GUIDE_PAGES[school.id] ? '<a class="school-card-v2-guide" href="' + GUIDE_PAGES[school.id] + '">查看申请指南：学费、流程、面试 →</a>' : '') +
         '</div>';
       }
 

@@ -1838,3 +1838,8 @@ a.lang-btn { display: inline-block; text-decoration: none; }
 .contact-message-select {
   cursor: pointer;
 }
+
+/* 单校申请指南 / 常见问题页（school-*.html、faq.html）的问答块 */
+.article-content .faq-item { margin: 0 0 1.6em; }
+.article-content .faq-item .faq-q { margin-bottom: .5em; }
+.article-content .faq-item .faq-a p { margin-bottom: .8em; }
