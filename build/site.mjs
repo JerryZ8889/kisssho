@@ -23,8 +23,34 @@ export const PAGES = [
   { file: 'article-curriculum-guide.html', kind: 'article', lastmod: '2026-12-14', image: '/images/articles/kissho-curriculum-guide-cover.jpg' },
   { file: 'article-map-guide.html', kind: 'article', lastmod: '2026-12-14', image: '/images/articles/kissho-map-guide-growth-logo.png' },
   { file: 'article-school-selection.html', kind: 'article', lastmod: '2026-12-16', image: '/images/articles/kissho-school-selection-family-festival.jpg' },
-  { file: 'article-shinagawa.html', kind: 'article', lastmod: '2026-12-15', image: '/images/articles/kissho-shinagawa-entrance.jpg' }
+  { file: 'article-shinagawa.html', kind: 'article', lastmod: '2026-12-15', image: '/images/articles/kissho-shinagawa-entrance.jpg' },
+
+  // 只有中文版的页面（langs: ['zh']）：单校申请指南和常见问题。英文、日文版不生成，
+  // 语言按钮和语言提示条会改指向该语言的 fallback 页（见 HTML 里的 data-page-langs / data-lang-fallback）。
+  // school = 页面介绍的那所学校（写进结构化数据的 about）。改动记录见根目录 SEO-GEO-LOG.md。
+  { file: 'faq.html', kind: 'faq', langs: ['zh'], lastmod: '2026-12-19' },
+  { file: 'school-asij.html', kind: 'school', langs: ['zh'], lastmod: '2026-12-19',
+    school: { name: 'The American School in Japan', alternateName: ['ASIJ', '日本美国学校', 'アメリカンスクール・イン・ジャパン'], url: 'https://www.asij.ac.jp', locality: '調布市', street: '野水1-1-1', postalCode: '182-0031' } },
+  { file: 'school-bst.html', kind: 'school', langs: ['zh'], lastmod: '2026-12-19',
+    school: { name: 'The British School in Tokyo', alternateName: ['BST', '东京英国学校', 'ブリティッシュ・スクール・イン・東京'], url: 'https://www.bst.ac.jp', locality: '港区', street: '麻布台1-3-3', postalCode: '106-0041' } },
+  { file: 'school-issh.html', kind: 'school', langs: ['zh'], lastmod: '2026-12-19',
+    school: { name: 'International School of the Sacred Heart', alternateName: ['ISSH', '圣心国际学校', '国際聖心女子学院'], url: 'https://www.issh.ac.jp', locality: '渋谷区', street: '広尾4-3-1', postalCode: '150-0012' } },
+  { file: 'school-seisen.html', kind: 'school', langs: ['zh'], lastmod: '2026-12-19',
+    school: { name: 'Seisen International School', alternateName: ['清泉国际学校', '清泉インターナショナルスクール'], url: 'https://www.seisen.com', locality: '世田谷区', street: '用賀1-12-15', postalCode: '158-0097' } },
+  { file: 'school-nishimachi.html', kind: 'school', langs: ['zh'], lastmod: '2026-12-19',
+    school: { name: 'Nishimachi International School', alternateName: ['西町国际学校', '西町インターナショナルスクール'], url: 'https://www.nishimachi.ac.jp', locality: '港区', street: '元麻布2-14-7', postalCode: '106-0046' } },
+  { file: 'school-kist.html', kind: 'school', langs: ['zh'], lastmod: '2026-12-19',
+    school: { name: 'K. International School Tokyo', alternateName: ['KIST', 'K国际学校东京', 'ケイ・インターナショナルスクール東京'], url: 'https://www.kist.ed.jp', locality: '江東区', street: '白河1-5-15', postalCode: '135-0021' } },
+  { file: 'school-aoba.html', kind: 'school', langs: ['zh'], lastmod: '2026-12-19',
+    school: { name: 'Aoba-Japan International School', alternateName: ['A-JIS', '青叶日本国际学校', 'アオバジャパン・インターナショナルスクール'], url: 'https://japaninternationalschool.com', locality: '練馬区', street: '光が丘7-5-1', postalCode: '179-0072' } },
+  { file: 'school-tis.html', kind: 'school', langs: ['zh'], lastmod: '2026-12-19',
+    school: { name: 'Tokyo International School', alternateName: ['TIS', '东京国际学校', '東京インターナショナルスクール'], url: 'https://tokyois.com', locality: '港区', street: '三田3-15-2', postalCode: '108-0073' } }
 ];
+
+// 这一页有哪些语言版本（默认三种都有）
+export function pageLangs(page) {
+  return page.langs || LANGS;
+}
 
 export function pageUrl(lang, file) {
   return LANG_BASE[lang] + (file === 'index.html' ? '' : file);
@@ -86,7 +112,8 @@ export function structuredData(lang, page, info) {
       '@context': 'https://schema.org',
       '@graph': [
         {
-          '@type': ['EducationalOrganization', 'LocalBusiness'],
+          // 吉祥书院是升学咨询机构，不是学校：EducationalOrganization（教育类机构）+ ProfessionalService（专业服务，属于 LocalBusiness 的一种）
+          '@type': ['EducationalOrganization', 'ProfessionalService'],
           '@id': ORG_ID,
           name: '吉祥書院 KISSHO SCHOOL',
           legalName: '吉祥株式会社',
@@ -148,6 +175,55 @@ export function structuredData(lang, page, info) {
       author: ORG_REF,
       publisher: ORG_REF
     };
+  }
+
+  if (page.kind === 'school' || page.kind === 'faq') {
+    const home = absoluteUrl(pageUrl(lang, 'index.html'));
+    const crumbs = [{ name: '首页', item: home }];
+    if (page.kind === 'school') crumbs.push({ name: '学校探索', item: absoluteUrl(pageUrl(lang, 'schools.html')) });
+    crumbs.push({ name: info.title.split(' | ')[0].trim(), item: url });
+    const graph = [];
+    if (page.kind === 'school') {
+      const s = page.school;
+      graph.push({
+        '@type': 'Article',
+        '@id': url + '#article',
+        mainEntityOfPage: url,
+        headline: info.title.split(' | ')[0].trim(),
+        description: info.description,
+        image: absoluteUrl('/brand/share-card-zh.png'),
+        inLanguage: LANG_ATTR[lang],
+        dateModified: page.lastmod + 'T00:00:00+09:00',
+        author: ORG_REF,
+        publisher: ORG_REF,
+        about: {
+          '@type': 'School',
+          name: s.name,
+          alternateName: s.alternateName,
+          url: s.url,
+          address: { '@type': 'PostalAddress', postalCode: s.postalCode, streetAddress: s.street, addressLocality: s.locality, addressRegion: '東京都', addressCountry: 'JP' }
+        }
+      });
+    }
+    if (info.faq && info.faq.length) {
+      graph.push({
+        '@type': 'FAQPage',
+        '@id': url + '#faq',
+        url,
+        name: page.kind === 'faq' ? info.title : info.title.split(' | ')[0].trim() + '：常见问题',
+        inLanguage: LANG_ATTR[lang],
+        isPartOf: { '@id': WEBSITE_ID },
+        publisher: ORG_REF,
+        dateModified: page.lastmod + 'T00:00:00+09:00',
+        mainEntity: info.faq.map((qa) => ({ '@type': 'Question', name: qa.q, acceptedAnswer: { '@type': 'Answer', text: qa.a } }))
+      });
+    }
+    graph.push({
+      '@type': 'BreadcrumbList',
+      '@id': url + '#breadcrumb',
+      itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.item }))
+    });
+    return { '@context': 'https://schema.org', '@graph': graph };
   }
 
   const typeByKind = { about: 'AboutPage', contact: 'ContactPage', collection: 'CollectionPage', services: 'WebPage', page: 'WebPage' };

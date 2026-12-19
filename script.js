@@ -10,6 +10,13 @@ var PAGE_LANG = (function () {
   if (attr.indexOf('en') === 0) return 'en';
   return 'zh';
 })();
+// 这一页有哪些语言版本：<html data-page-langs="zh"> 表示只有中文版（单校申请指南、常见问题）。
+// 没写就是三种都有。另一种语言没有这一页时，语言按钮和提示条改指向那种语言的 data-lang-fallback 页。
+var PAGE_LANGS = (function () {
+  var attr = document.documentElement.getAttribute('data-page-langs');
+  return attr ? attr.split(/[\s,]+/).filter(Boolean) : ['zh', 'en', 'ja'];
+})();
+var PAGE_LANG_FALLBACK = document.documentElement.getAttribute('data-lang-fallback') || 'index.html';
 // 生成静态网页时（build/build.mjs）为 true：只出页面内容，不加留言窗口、语言提示这些只给真人访客用的东西
 var IS_BUILD = !!window.__KISSHO_BUILD__;
 // 访客亲手选过的语言（点了语言按钮或提示条）。lang-boot.js 据此把访客带到对应语言的同一页
@@ -452,7 +459,7 @@ function currentPagePath() {
 
 // 同一页在某种语言下的网址，例如 pageUrlFor('ja') 在 /services.html 上得到 /ja/services.html
 function pageUrlFor(lang, file) {
-  file = file || currentPageFile();
+  if (!file) file = PAGE_LANGS.indexOf(lang) === -1 ? PAGE_LANG_FALLBACK : currentPageFile();
   return (LANG_BASE[lang] || '/') + (file === 'index.html' ? '' : file);
 }
 
@@ -597,8 +604,8 @@ function applyI18n(lang) {
   var page = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
   var navItems = [
     { href: pageUrlFor(PAGE_LANG, 'index.html'), key: 'nav.home', label: '首页', match: function(p) { return p === '' || p === 'index.html'; } },
-    { href: pageUrlFor(PAGE_LANG, 'schools.html'), key: 'nav.schools', label: '学校探索', match: function(p) { return p === 'schools.html'; } },
-    { href: pageUrlFor(PAGE_LANG, 'articles.html'), key: 'nav.articles', label: '深度文章', match: function(p) { return p === 'articles.html' || p.indexOf('article-') === 0; } },
+    { href: pageUrlFor(PAGE_LANG, 'schools.html'), key: 'nav.schools', label: '学校探索', match: function(p) { return p === 'schools.html' || p.indexOf('school-') === 0; } },
+    { href: pageUrlFor(PAGE_LANG, 'articles.html'), key: 'nav.articles', label: '深度文章', match: function(p) { return p === 'articles.html' || p.indexOf('article-') === 0 || p === 'faq.html'; } },
     { href: pageUrlFor(PAGE_LANG, 'tools.html'), key: 'nav.tools', label: '学习工具', match: function(p) { return p === 'tools.html'; } },
     { href: pageUrlFor(PAGE_LANG, 'services.html'), key: 'nav.services', label: '咨询服务', match: function(p) { return p === 'services.html'; } },
     { href: pageUrlFor(PAGE_LANG, 'about.html'), key: 'nav.about', label: '关于我们', match: function(p) { return p === 'about.html'; } },
@@ -973,7 +980,7 @@ function initLangSuggestion() {
   } catch (e) {}
   if (choice || dismissed) return;
   var target = browserLang();
-  if (target === PAGE_LANG || !LANG_SUGGEST_TEXT[target]) return;
+  if (target === PAGE_LANG || !LANG_SUGGEST_TEXT[target] || PAGE_LANGS.indexOf(target) === -1) return;
 
   var t = LANG_SUGGEST_TEXT[target];
   var bar = document.createElement('div');

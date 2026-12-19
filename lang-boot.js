@@ -10,6 +10,9 @@
   try { choice = localStorage.getItem('kissho-lang-choice'); } catch (e) {}
   var base = { zh: '/', en: '/en/', ja: '/ja/' }[choice];
   if (!base || choice === page) return;
+  // 这一页没有访客选的那种语言版本（例如只有中文的单校申请指南），就留在这一页
+  var langs = document.documentElement.getAttribute('data-page-langs');
+  if (langs && langs.split(/[\s,]+/).indexOf(choice) === -1) return;
   var file = location.pathname.split('/').pop();
   location.replace(base + (file === 'index.html' ? '' : file) + location.search + location.hash);
 })();

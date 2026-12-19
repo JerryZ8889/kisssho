@@ -12,14 +12,14 @@ import path from 'node:path';
 import vm from 'node:vm';
 import crypto from 'node:crypto';
 import { JSDOM, VirtualConsole } from 'jsdom';
-import { ORIGIN, LANGS, LANG_ATTR, X_DEFAULT_LANG, PAGES, pageUrl, absoluteUrl, structuredData } from './site.mjs';
+import { ORIGIN, LANGS, LANG_ATTR, X_DEFAULT_LANG, PAGES, pageUrl, pageLangs, absoluteUrl, structuredData } from './site.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const OUT = path.join(ROOT, 'dist');
 
 // 不复制到网站上的东西：工具、文档、原始数据、参考文件，以及要单独生成的页面和站点地图
 const SKIP = new Set([
-  '.git', '.github', '.claude', '.vercel', '.DS_Store', '.gitignore', 'node_modules', 'dist', 'build', 'design',
+  '.git', '.github', '.claude', '.vercel', '.DS_Store', '.gitignore', 'node_modules', 'dist', 'build', 'design', 'docs',
   'vercel.json', 'footer.html', 'placeholder-reference.html', 'sitemap.xml', '品川',
   ...PAGES.map((p) => p.file)
 ]);
@@ -79,10 +79,15 @@ function render(page, lang) {
   doc.querySelectorAll('link[rel="canonical"], link[rel="alternate"][hreflang], script[type="application/ld+json"]').forEach((el) => el.remove());
   const viewport = doc.querySelector('meta[name="viewport"]');
   const headLinks = [headLink(doc, { rel: 'canonical', href: url })];
-  for (const other of LANGS) {
+  // 只互标真有的语言版本；只有一种语言的页面不写 x-default
+  const langs = pageLangs(page);
+  for (const other of langs) {
     headLinks.push(headLink(doc, { rel: 'alternate', hreflang: LANG_ATTR[other], href: absoluteUrl(pageUrl(other, page.file)) }));
   }
-  headLinks.push(headLink(doc, { rel: 'alternate', hreflang: 'x-default', href: absoluteUrl(pageUrl(X_DEFAULT_LANG, page.file)) }));
+  if (langs.length > 1) {
+    const xDefault = langs.includes(X_DEFAULT_LANG) ? X_DEFAULT_LANG : langs[0];
+    headLinks.push(headLink(doc, { rel: 'alternate', hreflang: 'x-default', href: absoluteUrl(pageUrl(xDefault, page.file)) }));
+  }
   let anchor = viewport;
   for (const el of headLinks) {
     anchor.after(el);
@@ -126,7 +131,12 @@ function render(page, lang) {
   const info = {
     title: doc.title.trim(),
     description: (doc.querySelector('meta[name="description"]')?.getAttribute('content') || '').trim(),
-    serviceNames: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => window.kisshoT(`services.s${n}.title`))
+    serviceNames: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => window.kisshoT(`services.s${n}.title`)),
+    // 页面上的问答（.faq-item 里的 .faq-q / .faq-a），生成 FAQPage 结构化数据；和页面上显示的文字完全一致
+    faq: [...doc.querySelectorAll('.faq-item')].map((item) => ({
+      q: (item.querySelector('.faq-q')?.textContent || '').replace(/\s+/g, ' ').trim(),
+      a: (item.querySelector('.faq-a')?.textContent || '').replace(/\s+/g, ' ').trim()
+    })).filter((qa) => qa.q && qa.a)
   };
   const ld = doc.createElement('script');
   ld.setAttribute('type', 'application/ld+json');
@@ -141,7 +151,7 @@ function render(page, lang) {
 function sitemap() {
   const urls = [];
   for (const page of PAGES) {
-    for (const lang of LANGS) {
+    for (const lang of pageLangs(page)) {
       urls.push(`  <url>\n    <loc>${absoluteUrl(pageUrl(lang, page.file))}</loc>\n    <lastmod>${page.lastmod}</lastmod>\n  </url>`);
     }
   }
@@ -154,7 +164,7 @@ copyAssets(ROOT, OUT);
 
 const report = [];
 for (const page of PAGES) {
-  for (const lang of LANGS) {
+  for (const lang of pageLangs(page)) {
     const { html, info } = render(page, lang);
     const outFile = path.join(OUT, decodeURI(pageUrl(lang, page.file)), page.file === 'index.html' ? 'index.html' : '');
     fs.mkdirSync(path.dirname(outFile), { recursive: true });
@@ -165,4 +175,4 @@ for (const page of PAGES) {
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), sitemap());
 
 console.log(report.join('\n'));
-console.log(`\n已生成 ${PAGES.length * LANGS.length} 个页面到 dist/（${ORIGIN}）`);
+console.log(`\n已生成 ${report.length} 个页面到 dist/（${ORIGIN}）`);

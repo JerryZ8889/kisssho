@@ -495,6 +495,8 @@ body.redesign .school-card-v2-meta { margin-bottom: 0; }
 body.redesign .school-card-v2-meta span { font-size: 13px; color: var(--ink-soft); }
 body.redesign .school-card-v2-meta span::before { width: 5px; height: 5px; background: var(--gold-soft); }
 body.redesign .school-card-v2-desc { font-size: 14px; color: var(--ink-soft); line-height: 1.7; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); opacity: 1; }
+body.redesign .school-card-v2-guide { display: inline-block; margin-top: 12px; font-size: 13.5px; font-weight: 500; color: var(--red); text-decoration: none; }
+body.redesign .school-card-v2-guide:hover { text-decoration: underline; }
 body.redesign .no-results { grid-column: 1/-1; text-align: center; padding: 70px 20px; color: var(--ink-mute); font-size: 15px; background: var(--white); border: 1px dashed var(--line); border-radius: 4px; }
 body.redesign .no-results a { color: var(--red); }
 @media (max-width: 980px) { body.redesign .schools-grid { grid-template-columns: 1fr; } }
