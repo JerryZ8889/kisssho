@@ -93,7 +93,7 @@ export function structuredData(lang, page, info) {
           alternateName: ['吉祥书院 KISSHO SCHOOL', 'KISSHO SCHOOL', 'KISSHO', '吉祥书院', '吉祥書院', '吉祥株式会社'],
           description: info.description,
           url: ORIGIN + '/',
-          logo: absoluteUrl('/吉祥株式会社 logo 浅色.svg'),
+          logo: absoluteUrl('/brand/kissho-school-logo-square-512.png'),
           image: absoluteUrl('/图片/mejiro.jpg'),
           email: 'service@kissho.school',
           telephone: '+81-80-7280-1958',
