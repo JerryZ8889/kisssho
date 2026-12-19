@@ -135,7 +135,9 @@
       var resultsPagination = document.getElementById('resultsPagination');
       var prevPageBtn = document.getElementById('prevPageBtn');
       var nextPageBtn = document.getElementById('nextPageBtn');
-      var pageSize = 24;
+      // 生成网站时把 115 所全部写进页面（不跑脚本的 AI 抓取程序也能读到每一所）；
+      // 访客打开后脚本照常重画成每页 24 所
+      var pageSize = window.__KISSHO_BUILD__ ? SCHOOLS_DATA.length : 24;
       var currentPage = 1;
       var activeSchools = SCHOOLS_DATA.slice();
       var activeIsAll = true;
