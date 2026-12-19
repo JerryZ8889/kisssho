@@ -522,8 +522,9 @@ function syncHeadMetadata(lang) {
   ensureHeadElement('link[rel="icon"]', 'link', {
     rel: 'icon',
     type: 'image/svg+xml',
-    href: '/' + encodeURI('吉祥株式会社 logo 浅色.svg')
+    href: '/brand/icon.svg'
   });
+  ensureHeadElement('link[rel="apple-touch-icon"]', 'link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' });
   ensureHeadElement('meta[property="og:title"]', 'meta', { property: 'og:title', content: title });
   ensureHeadElement('meta[property="og:description"]', 'meta', { property: 'og:description', content: description });
   ensureHeadElement('meta[property="og:type"]', 'meta', { property: 'og:type', content: ogType });
