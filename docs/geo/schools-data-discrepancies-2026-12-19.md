@@ -1,7 +1,7 @@
 # schools-data.js 与学校官网不一致之处（2026-12-19 核对）
 
 写单校申请指南时，逐项对照了 8 所学校的官网。下面是 `schools-data.js` 里和官网不一致或已过时的地方。
-这次没有改 schools-data.js，等确认后再统一更新（学校列表页和筛选都用它）。每条后面是读到官网说法的页面。
+2026-12-19 已按本文件改正 schools-data.js（见 SEO-GEO-LOG.md 第 6 项）。官网查不到的说法保留并标注“（官网未找到，待核实）”。每条后面是读到官网说法的页面。
 
 ## 日本美国学校 ASIJ（id 93）
 - 学费过时：库里 ¥3,237,000～¥3,783,000（含 Capital）；官网 2026-27 学费 ¥3,143,000～¥3,826,000，另加 Capital Assessment ¥250,000。https://www.asij.ac.jp/admissions/tuition-fees
