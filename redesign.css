@@ -173,6 +173,10 @@ body.redesign .hero .eyebrow::before { background: var(--gold-soft); }
 body.redesign .hero h1 { font-size: 62px; line-height: 1.22; margin-top: 22px; font-weight: 700; color: #fff; max-width: 760px; text-wrap: pretty; white-space: normal; }
 body.redesign .hero h1 em { font-style: normal; color: #fff; position: relative; white-space: nowrap; }
 body.redesign .hero h1 em::after { content: ""; position: absolute; left: 2px; right: 2px; bottom: -9.25px; height: 8px; background: rgba(174,53,40,.85); z-index: -1; }
+/* 长标题：只在文案里用 <wbr>/<br> 标出的词组边界换行，避免把"インターナショナル""咨询"拆开（2026-12-19，见 DESIGN.md 多语言策略） */
+body.redesign h1:has(wbr) { word-break: keep-all; overflow-wrap: anywhere; line-break: strict; }
+html[lang="ja"] body.redesign .hero h1:has(wbr) em { white-space: normal; text-decoration: underline; text-decoration-color: rgba(174,53,40,.85); text-decoration-thickness: 8px; text-underline-offset: 6px; text-decoration-skip-ink: none; }
+html[lang="ja"] body.redesign .hero h1:has(wbr) em::after { content: none; }
 body.redesign .hero p.lead { font-size: 18px; color: rgba(255,255,255,.84); margin-top: 20px; max-width: 560px; text-wrap: pretty; }
 body.redesign .hero .cta-row { display: flex; gap: 16px; margin-top: 32px; flex-wrap: wrap; }
 body.redesign .hero-vertical {
@@ -737,7 +741,7 @@ body.redesign .reveal { opacity: 1; transform: none; }
   body.redesign.nav-overlay .site-header:not(.scrolled) .nav.open .nav-link { color: var(--ink); }
   body.redesign.nav-overlay .site-header:not(.scrolled) .nav.open .lang-btn { color: var(--ink-mute); }
   body.redesign .container { padding: 0 24px; }
-  body.redesign .hero { height: 640px; }
+  body.redesign .hero { height: auto; min-height: 640px; padding-top: 96px; }
   body.redesign .hero h1 { font-size: 33px; }
   body.redesign .hero p.lead { font-size: 16px; }
   body.redesign .section-title { font-size: 29px; }
